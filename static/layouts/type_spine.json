@@ -1,0 +1,135 @@
+{
+ "name": "[유형] 스파인형 (깊은 매장)",
+ "source": {
+  "title": "유형 예시 — 스파인형",
+  "confidence": "합성 예시 (실제 매장 아님)",
+  "note": "입구에서 뒷벽까지 곧은 주 통로, 양옆 베이 IP, 뒷벽 PP가 자석 역할"
+ },
+ "W": 8,
+ "H": 14,
+ "rate": 4,
+ "doorIn": {
+  "side": "S",
+  "pos": 4,
+  "w": 1.6
+ },
+ "doorOut": "same",
+ "walls": [],
+ "fixtures": [
+  {
+   "type": "table",
+   "label": "쇼윈도 VP",
+   "x": 1.6,
+   "y": 12.8,
+   "w": 1.2,
+   "d": 0.6,
+   "role": "VP",
+   "attr": 0.7,
+   "dwell": 12,
+   "tall": false
+  },
+  {
+   "type": "wall",
+   "label": "뒷벽 PP (자석)",
+   "x": 4.0,
+   "y": 0.25,
+   "w": 4.0,
+   "d": 0.5,
+   "face": "S",
+   "role": "PP",
+   "attr": 0.7,
+   "dwell": 15
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 서",
+   "x": 0.25,
+   "y": 7.0,
+   "w": 0.5,
+   "d": 10.0,
+   "face": "E",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 동",
+   "x": 7.75,
+   "y": 7.0,
+   "w": 0.5,
+   "d": 10.0,
+   "face": "W",
+   "attr": 0.4
+  },
+  {
+   "type": "counter",
+   "label": "계산대",
+   "x": 6.6,
+   "y": 12.6,
+   "w": 0.6,
+   "d": 1.4,
+   "face": "W",
+   "cap": 1,
+   "dwell": 25
+  },
+  {
+   "type": "table",
+   "label": "왼쪽 베이 IP 1",
+   "x": 1.8,
+   "y": 3,
+   "w": 1.6,
+   "d": 1.0,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "오른쪽 베이 IP 1",
+   "x": 6.2,
+   "y": 3,
+   "w": 1.6,
+   "d": 1.0,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "왼쪽 베이 IP 2",
+   "x": 1.8,
+   "y": 6,
+   "w": 1.6,
+   "d": 1.0,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "오른쪽 베이 IP 2",
+   "x": 6.2,
+   "y": 6,
+   "w": 1.6,
+   "d": 1.0,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "왼쪽 베이 IP 3",
+   "x": 1.8,
+   "y": 9,
+   "w": 1.6,
+   "d": 1.0,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "오른쪽 베이 IP 3",
+   "x": 6.2,
+   "y": 9,
+   "w": 1.6,
+   "d": 1.0,
+   "attr": 0.5,
+   "tall": false
+  }
+ ]
+}

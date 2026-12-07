@@ -1,0 +1,221 @@
+{
+ "name": "ROOM Concept Store (방콕, 160㎡)",
+ "source": {
+  "title": "ROOM Concept Store / Maincourse Architect (2016)",
+  "url": "https://www.archdaily.com/867274/room-concept-store-maincourse-architect",
+  "area": "160㎡ (ArchDaily 표기)",
+  "confidence": "높음 — 도면에 적힌 전체 치수 21,950 × 7,170mm 기준, 집기 위치는 도면에서 비례로 읽음 (±0.3m)",
+  "note": "길고 좁은 매장. 남쪽 입구 하나(들어오고 나가는 문 같음). 파사드를 따라 진열장 두 줄, 그 사이 통로와 틈으로 안쪽 진입. 해칭된 단(플랫폼)은 걸어 다닐 수 있다고 보고 생략. 피팅룸은 도면에 없음. VMD 역할(추정): 파사드 진열장 = VP(거리에서 보이는 쇼윈도), 큐브 진열장 = PP(매장 안 초점), 나머지 진열장·테이블·행거 = IP."
+ },
+ "W": 21.95,
+ "H": 7.17,
+ "rate": 4,
+ "doorIn": {
+  "side": "S",
+  "pos": 17.0,
+  "w": 2.0
+ },
+ "doorOut": "same",
+ "walls": [],
+ "fixtures": [
+  {
+   "type": "wall",
+   "label": "파사드 진열 1",
+   "x": 1.15,
+   "y": 6.9,
+   "w": 1.9,
+   "d": 0.4,
+   "face": "N",
+   "tall": false,
+   "role": "VP"
+  },
+  {
+   "type": "wall",
+   "label": "파사드 진열 2",
+   "x": 5.5,
+   "y": 6.9,
+   "w": 4.0,
+   "d": 0.4,
+   "face": "N",
+   "tall": false,
+   "role": "VP"
+  },
+  {
+   "type": "wall",
+   "label": "파사드 진열 3",
+   "x": 9.55,
+   "y": 6.9,
+   "w": 4.1,
+   "d": 0.4,
+   "face": "N",
+   "tall": false,
+   "role": "VP"
+  },
+  {
+   "type": "wall",
+   "label": "파사드 진열 4",
+   "x": 13.65,
+   "y": 6.9,
+   "w": 4.1,
+   "d": 0.4,
+   "face": "N",
+   "tall": false,
+   "role": "VP"
+  },
+  {
+   "type": "wall",
+   "label": "파사드 진열 5",
+   "x": 20.05,
+   "y": 6.9,
+   "w": 3.7,
+   "d": 0.4,
+   "face": "N",
+   "tall": false,
+   "role": "VP"
+  },
+  {
+   "type": "table",
+   "label": "진열장 a",
+   "x": 0.5,
+   "y": 5.15,
+   "w": 0.6,
+   "d": 0.45,
+   "attr": 0.2,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "진열장 b",
+   "x": 3.8,
+   "y": 5.15,
+   "w": 4.4,
+   "d": 0.45,
+   "attr": 0.4,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "진열장 c",
+   "x": 8.25,
+   "y": 5.15,
+   "w": 4.5,
+   "d": 0.45,
+   "attr": 0.4,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "진열장 d",
+   "x": 13.5,
+   "y": 5.15,
+   "w": 4.4,
+   "d": 0.45,
+   "attr": 0.4,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "진열장 e",
+   "x": 18.85,
+   "y": 5.15,
+   "w": 1.5,
+   "d": 0.45,
+   "attr": 0.35,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "진열장 f",
+   "x": 21.2,
+   "y": 5.15,
+   "w": 1.4,
+   "d": 0.45,
+   "attr": 0.3,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "큐브 진열장",
+   "x": 6.7,
+   "y": 2.8,
+   "w": 3.2,
+   "d": 4.0,
+   "attr": 0.6,
+   "dwell": 20,
+   "tall": true,
+   "role": "PP"
+  },
+  {
+   "type": "table",
+   "label": "행거 서",
+   "x": 1.9,
+   "y": 2.2,
+   "w": 0.4,
+   "d": 3.0,
+   "attr": 0.35,
+   "tall": true,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "테이블 1",
+   "x": 12.15,
+   "y": 1.05,
+   "w": 1.5,
+   "d": 0.7,
+   "attr": 0.4,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "테이블 2",
+   "x": 17.25,
+   "y": 1.05,
+   "w": 1.5,
+   "d": 0.7,
+   "attr": 0.4,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "원형 1",
+   "x": 4.4,
+   "y": 1.0,
+   "w": 0.9,
+   "shape": "round",
+   "attr": 0.3,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "원형 2",
+   "x": 13.5,
+   "y": 1.0,
+   "w": 0.9,
+   "shape": "round",
+   "attr": 0.3,
+   "tall": false,
+   "role": "IP"
+  },
+  {
+   "type": "counter",
+   "label": "계산대",
+   "x": 20.75,
+   "y": 2.55,
+   "w": 0.7,
+   "d": 2.3,
+   "face": "W",
+   "cap": 1,
+   "dwell": 25
+  }
+ ]
+}

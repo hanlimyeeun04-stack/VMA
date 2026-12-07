@@ -1,0 +1,145 @@
+{
+ "name": "[유형] 복도형 (20×5m, 끝 입구)",
+ "source": {
+  "title": "유형 예시 — 복도형·선형",
+  "confidence": "합성 예시 (실제 매장 아님)",
+  "note": "짧은 쪽 끝에 입구 하나, 양쪽 벽 IP와 가운데 테이블, 반대쪽 끝벽 PP"
+ },
+ "W": 20,
+ "H": 5,
+ "rate": 4,
+ "doorIn": {
+  "side": "W",
+  "pos": 2.5,
+  "w": 1.4
+ },
+ "doorOut": "same",
+ "walls": [],
+ "fixtures": [
+  {
+   "type": "table",
+   "label": "입구 VP",
+   "x": 3.0,
+   "y": 2.5,
+   "w": 1.0,
+   "d": 0.6,
+   "role": "VP",
+   "attr": 0.7,
+   "dwell": 12,
+   "tall": false
+  },
+  {
+   "type": "wall",
+   "label": "끝벽 PP",
+   "x": 19.75,
+   "y": 2.5,
+   "w": 0.5,
+   "d": 3.0,
+   "face": "W",
+   "role": "PP",
+   "attr": 0.7,
+   "dwell": 15
+  },
+  {
+   "type": "counter",
+   "label": "계산대",
+   "x": 1.2,
+   "y": 4.3,
+   "w": 1.6,
+   "d": 0.6,
+   "face": "N",
+   "cap": 1,
+   "dwell": 25
+  },
+  {
+   "type": "wall",
+   "label": "북벽 IP 1",
+   "x": 5,
+   "y": 0.25,
+   "w": 5.6,
+   "d": 0.5,
+   "face": "S",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "남벽 IP 1",
+   "x": 5,
+   "y": 4.75,
+   "w": 5.6,
+   "d": 0.5,
+   "face": "N",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "북벽 IP 2",
+   "x": 11,
+   "y": 0.25,
+   "w": 5.6,
+   "d": 0.5,
+   "face": "S",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "남벽 IP 2",
+   "x": 11,
+   "y": 4.75,
+   "w": 5.6,
+   "d": 0.5,
+   "face": "N",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "북벽 IP 3",
+   "x": 17,
+   "y": 0.25,
+   "w": 5.6,
+   "d": 0.5,
+   "face": "S",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "남벽 IP 3",
+   "x": 17,
+   "y": 4.75,
+   "w": 5.6,
+   "d": 0.5,
+   "face": "N",
+   "attr": 0.4
+  },
+  {
+   "type": "table",
+   "label": "중앙 IP 1",
+   "x": 7,
+   "y": 2.5,
+   "w": 2.0,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "중앙 IP 2",
+   "x": 11.5,
+   "y": 2.5,
+   "w": 2.0,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "중앙 IP 3",
+   "x": 16,
+   "y": 2.5,
+   "w": 2.0,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  }
+ ]
+}

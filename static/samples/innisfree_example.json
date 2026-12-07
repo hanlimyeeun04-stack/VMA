@@ -1,0 +1,243 @@
+{
+ "note": "이니스프리 — VMA 실제 파이프라인(로컬 gemma4:12b) 결과",
+ "space": "vma_shell.dxf",
+ "brand": {
+  "brand": "이니스프리",
+  "concept": "",
+  "tier": "mass",
+  "summary": "자연주의를 기반으로 한 합리적인 가격대의 K-뷰티 브랜드로, 제주 성분과 기능성을 강조한 제품이 주를 이룹니다. 매장은 깨끗하고 편안한 분위기 속에서 다양한 스킨케어 라인업을 체계적으로 보여주는 것이 핵심입니다.",
+  "mood": [
+   "자연주의",
+   "깨끗함",
+   "편안함",
+   "신뢰감"
+  ],
+  "categories": [
+   {
+    "name": "스킨케어",
+    "display": "shelf",
+    "weight": 3,
+    "hero": true,
+    "examples": [
+     "그린티 크림",
+     "그린티 세럼",
+     "PDRN 앰플"
+    ],
+    "note": "브랜드의 정체성인 자연주의 성분과 기능성을 가장 잘 보여주는 핵심 카테고리입니다.",
+    "source": 1,
+    "price_min": 17000,
+    "price_max": 56000,
+    "price_source": 2,
+    "v_price": 5,
+    "v_symbol": 5,
+    "v_experience": 4,
+    "value_note": "브랜드의 핵심 정체성이자 고단가 기능성 제품이 집중된 가장 중요한 카테고리입니다.",
+    "on": true,
+    "photo": {
+     "src": "https://inm-cdn.innisfree.com/origin-image//display/main/21c4d21b-cf15-47eb-8416-b496a3348576.png",
+     "alt": "그린티 크림",
+     "page": "https://www.innisfree.com/kr/ko/",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "선케어",
+    "display": "shelf",
+    "weight": 2,
+    "hero": true,
+    "examples": [
+     "그린티 선세럼"
+    ],
+    "note": "데일리 필수 아이템으로서 접근성이 좋은 위치에 배치합니다.",
+    "source": 1,
+    "price_min": 17000,
+    "price_max": 19000,
+    "price_source": 2,
+    "v_price": 3,
+    "v_symbol": 4,
+    "v_experience": 3,
+    "value_note": "높은 인지도와 높은 회전율을 가진 필수 데일리 아이템입니다.",
+    "on": true,
+    "photo": {
+     "src": "https://inm-cdn.innisfree.com/origin-image//display/main/8f3f6ded-9ba7-4cc3-86b6-d31edf94e6fd.png",
+     "alt": "그린티 선세럼x2",
+     "page": "https://www.innisfree.com/kr/ko/",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "클렌징",
+    "display": "shelf",
+    "weight": 2,
+    "hero": false,
+    "examples": [
+     "클렌징 오일",
+     "화산송이 모공 마스크"
+    ],
+    "note": "세안 단계의 중요성을 강조하며 스킨케어 전 단계로 배치합니다.",
+    "source": 1,
+    "price_min": 15000,
+    "price_max": 30000,
+    "price_source": 0,
+    "v_price": 4,
+    "v_symbol": 3,
+    "v_experience": 3,
+    "value_note": "스킨케어의 전 단계로서 기능적 중요도가 높고 세트 구성이 활발한 품목입니다.",
+    "on": true,
+    "photo": {
+     "src": "https://inm-cdn.innisfree.com/image/product/product/00/00/03/52/16/c1347298-1402-41ef-b4e7-19798ef82de8_480x560.webp",
+     "alt": "애플씨드 클렌징 오일",
+     "page": "https://www.innisfree.com/kr/ko/dp/product/35216",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "마스크팩",
+    "display": "shelf",
+    "weight": 2,
+    "hero": false,
+    "examples": [
+     "시트팩",
+     "패드"
+    ],
+    "note": "집에서도 간편하게 관리할 수 있는 홈케어용 제품군입니다.",
+    "source": 1,
+    "price_min": 10000,
+    "price_max": 25000,
+    "price_source": 0,
+    "v_price": 2,
+    "v_symbol": 3,
+    "v_experience": 2,
+    "value_note": "홈케어용 접근성이 좋은 제품군으로 대량 진열과 높은 가시성이 중요합니다.",
+    "on": true,
+    "photo": {
+     "src": "https://inm-cdn.innisfree.com/image/product/product/00/00/03/51/17/eff451b9-cf45-40df-b0fc-6a6087e282c5_480x560.webp",
+     "alt": "에너지 마스크",
+     "page": "https://www.innisfree.com/kr/ko/dp/product/35117",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "메이크업",
+    "display": "shelf",
+    "weight": 1,
+    "hero": false,
+    "examples": [
+     "쿠션 파운데이션",
+     "립밤"
+    ],
+    "note": "스킨케어와 조화를 이루는 자연스러운 메이크업 제품군입니다.",
+    "source": 1,
+    "price_min": 15000,
+    "price_max": 40000,
+    "price_source": 0,
+    "v_price": 4,
+    "v_symbol": 2,
+    "v_experience": 5,
+    "value_note": "직접 테스트가 필수적인 품목이며 스킨케어와 연계된 고부가가치 영역입니다.",
+    "on": true,
+    "photo": {
+     "src": "https://inm-cdn.innisfree.com/image/product/product/00/00/03/45/17/d6cb678b-d8ab-4fa4-9a7e-1eae88cfd3ee_480x560.webp",
+     "alt": "노세범 미네랄 파우더",
+     "page": "https://www.innisfree.com/kr/ko/dp/product/34517",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "헤어&바디",
+    "display": "shelf",
+    "weight": 1,
+    "hero": false,
+    "examples": [
+     "샴푸",
+     "바디 워시"
+    ],
+    "note": "전신 케어까지 아우르는 브랜드의 확장성을 보여줍니다.",
+    "source": 1,
+    "price_min": 12000,
+    "price_max": 35000,
+    "price_source": 0,
+    "v_price": 3,
+    "v_symbol": 1,
+    "v_experience": 2,
+    "value_note": "브랜드 확장성을 보여주는 보조 카테고리로 효율적인 공간 배치가 필요합니다.",
+    "on": true,
+    "photo": {
+     "src": "https://inm-cdn.innisfree.com/image/product/product/00/00/03/52/30/ae2f71eb-2e74-4314-81f4-758d13208434_480x560.webp",
+     "alt": "마이 퍼퓸드 바디 로션",
+     "page": "https://www.innisfree.com/kr/ko/dp/product/35230",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   }
+  ],
+  "sources": [
+   {
+    "title": "공식 사이트 (직접 입력)",
+    "url": "https://www.innisfree.com/kr/ko/"
+   },
+   {
+    "title": "공식 사이트 가격 표시",
+    "url": "https://www.innisfree.com/kr/ko/"
+   },
+   {
+    "title": "위키백과 · 이니스프리",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%8B%88%EC%8A%A4%ED%94%84%EB%A6%AC"
+   },
+   {
+    "title": "위키백과 · Innisfree (brand)",
+    "url": "https://en.wikipedia.org/wiki/Innisfree_%28brand%29"
+   }
+  ],
+  "shop": false,
+  "site": true,
+  "model": "gemma4:12b"
+ },
+ "concept": {
+  "axes": {
+   "time": 40,
+   "expr": 30,
+   "exp": 60,
+   "rel": 50,
+   "eco": 80
+  },
+  "why": {
+   "time": "제주 성분이라는 자연적 헤리티지를 기반으로 하되, 현대적인 기능성을 강조하는 균형 잡힌 포지셔닝",
+   "expr": "자연주의와 깨끗함, 신뢰감을 강조하기 위해 절제되고 편안한 톤앤매너를 유지",
+   "exp": "체계적인 라인업 전시를 통해 정보 전달과 제품 체험이 공존하는 공간 구성",
+   "rel": "개인별 맞춤형 스킨케어 상담과 브랜드 경험이 조화롭게 이루어지는 대중적 접근성",
+   "eco": "자연주의를 핵심 가치로 내세우며 성분과 환경에 대한 높은 인지도를 보유"
+  },
+  "src": "AI 추정",
+  "pick": null
+ },
+ "moves": [],
+ "budget": {
+  "visit": 300,
+  "conv": 0.2,
+  "aov": 0,
+  "margin": 0.6,
+  "rent": 0,
+  "labor": 0
+ },
+ "mpHead": {
+  "planner": "VMA 에이전트 (초안)",
+  "store": "이니스프리 예시 매장 1F (가상 도면)",
+  "dist": "플래그십",
+  "loc": "서울 성동구 성수동 (가정)",
+  "height": "3.6",
+  "start": "2027-01-04",
+  "open": "2027-03-08"
+ }
+}

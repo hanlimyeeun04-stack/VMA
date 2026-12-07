@@ -1,0 +1,203 @@
+{
+ "note": "정관장 — VMA 실제 파이프라인(로컬 gemma4:12b) 결과",
+ "space": "vma_shell.dxf",
+ "brand": {
+  "brand": "정관장",
+  "concept": "",
+  "tier": "premium",
+  "summary": "정관장의 전통과 신뢰를 바탕으로 한 건강기능식품 전문 매장입니다. 인삼의 효능을 현대적으로 재해석한 다양한 제형의 제품을 체계적으로 진열하여 브랜드의 전문성을 강조합니다.",
+  "mood": [
+   "신뢰감",
+   "전통",
+   "건강",
+   "프리미엄",
+   "정갈함"
+  ],
+  "categories": [
+   {
+    "name": "홍삼정 및 농축액",
+    "display": "case",
+    "weight": 3,
+    "hero": true,
+    "examples": [
+     "홍삼정",
+     "홍삼농축액"
+    ],
+    "note": "브랜드의 핵심인 고농축 홍삼 제품을 쇼케이스에 배치하여 전문성을 강조합니다.",
+    "source": 3,
+    "price_min": 50000,
+    "price_max": 300000,
+    "price_source": 0,
+    "v_price": 5,
+    "v_symbol": 5,
+    "v_experience": 4,
+    "value_note": "브랜드의 정체성이자 최고가 라인업으로, 쇼케이스를 통한 프리미엄 가치 전달이 필수적임.",
+    "on": true,
+    "photo": {
+     "src": "https://image.kgcshop.co.kr/IL/item/202601/09/M_D3DB47561FF943D5B24F2F2D8CBC88C5.jpg",
+     "alt": "홍삼정 소프트",
+     "page": "https://www.kgcshop.co.kr/index",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "홍삼스틱 및 파우치",
+    "display": "shelf",
+    "weight": 3,
+    "hero": true,
+    "examples": [
+     "홍삼정옥",
+     "홍삼스틱"
+    ],
+    "note": "접근성이 좋은 스틱형 제품을 눈높이 선반에 배치하여 구매를 유도합니다.",
+    "source": 3,
+    "price_min": 30000,
+    "price_max": 150000,
+    "price_source": 0,
+    "v_price": 4,
+    "v_symbol": 4,
+    "v_experience": 3,
+    "value_note": "가장 높은 판매 비중을 차지하는 주력 상품군으로, 높은 가시성과 접근성이 중요함.",
+    "on": true,
+    "photo": {
+     "src": "https://image.kgcshop.co.kr/IL/item/202609/02/M_AE71522EB5EA4201A4ADF94124B710AE.jpg",
+     "alt": "에브리타임 (보자기 포장)",
+     "page": "https://www.kgcshop.co.kr/index",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "홍삼진액 및 음료",
+    "display": "shelf",
+    "weight": 2,
+    "hero": false,
+    "examples": [
+     "홍삼정",
+     "홍삼진액"
+    ],
+    "note": "다양한 용량과 제형의 진액 제품을 분류하여 진열합니다.",
+    "source": 3,
+    "price_min": 20000,
+    "price_max": 80000,
+    "price_source": 0,
+    "v_price": 3,
+    "v_symbol": 3,
+    "v_experience": 3,
+    "value_note": "대중적인 수요가 높은 제품군으로, 체계적인 분류를 통한 정보 전달이 핵심임.",
+    "on": true,
+    "photo": {
+     "src": "https://image.kgcshop.co.kr/IL/item/202509/24/M_F361124F841A4A03B7B60A0E7E267723.jpg",
+     "alt": "홍삼톤 샷",
+     "page": "https://www.kgcshop.co.kr/index",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "홍삼 절편 및 캔디",
+    "display": "table",
+    "weight": 1,
+    "hero": false,
+    "examples": [
+     "홍삼절편",
+     "홍삼캔디"
+    ],
+    "note": "테이블 위에 배치하여 고객이 직접 보고 고를 수 있는 간식류입니다.",
+    "source": 3,
+    "price_min": 5000,
+    "price_max": 30000,
+    "price_source": 0,
+    "v_price": 1,
+    "v_symbol": 1,
+    "v_experience": 5,
+    "value_note": "저단가 제품이나 직접적인 시식/체험 요소가 강해 고객의 발길을 멈추게 하는 유인책임.",
+    "on": true,
+    "photo": null,
+    "valueManual": false
+   },
+   {
+    "name": "기타 건강기능식품",
+    "display": "shelf",
+    "weight": 1,
+    "hero": false,
+    "examples": [],
+    "note": "홍삼과 시너지를 낼 수 있는 기타 건강 제품을 보조적으로 진열합니다.",
+    "source": 0,
+    "price_min": 10000,
+    "price_max": 100000,
+    "price_source": 0,
+    "v_price": 2,
+    "v_symbol": 2,
+    "v_experience": 2,
+    "value_note": "보조적인 역할의 상품군으로, 주력 제품과의 시너지를 고려한 효율적 배치가 필요함.",
+    "on": true,
+    "photo": {
+     "src": "https://image.kgcshop.co.kr/IL/item/202603/25/M_CA16003FF5FE483B87EF30A6C92F566C.jpg",
+     "alt": "활기력부스터(홍삼+비타민+미네랄)",
+     "page": "https://www.kgcshop.co.kr/index",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   }
+  ],
+  "sources": [
+   {
+    "title": "공식 사이트 (직접 입력)",
+    "url": "https://www.kgcshop.co.kr/"
+   },
+   {
+    "title": "위키백과 · 대전 정관장 레드스파크스",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%A0%84_%EC%A0%95%EA%B4%80%EC%9E%A5_%EB%A0%88%EB%93%9C%EC%8A%A4%ED%8C%8C%ED%81%AC%EC%8A%A4"
+   },
+   {
+    "title": "위키백과 · Korea Ginseng Corporation",
+    "url": "https://en.wikipedia.org/wiki/Korea_Ginseng_Corporation"
+   }
+  ],
+  "shop": false,
+  "site": true,
+  "model": "gemma4:12b"
+ },
+ "concept": {
+  "axes": {
+   "time": 85,
+   "expr": 30,
+   "exp": 60,
+   "rel": 40,
+   "eco": 50
+  },
+  "why": {
+   "time": "오랜 역사와 장인 정신을 기반으로 한 브랜드 정체성이 매우 강력함",
+   "expr": "신뢰감과 정갈함을 강조하기 위해 절제되고 고급스러운 프리미엄 무드 지향",
+   "exp": "체계적인 진열을 통한 정보 전달과 제품의 효능에 대한 전문적 체험 강조",
+   "rel": "개인별 맞춤형 건강 상담과 프리미엄 서비스가 중심이 되는 구조",
+   "eco": "전통적 가치와 현대적 재해석 사이에서 균형 잡힌 브랜드 이미지 유지"
+  },
+  "src": "AI 추정",
+  "pick": null
+ },
+ "moves": [],
+ "budget": {
+  "visit": 300,
+  "conv": 0.2,
+  "aov": 0,
+  "margin": 0.6,
+  "rent": 0,
+  "labor": 0
+ },
+ "mpHead": {
+  "planner": "VMA 에이전트 (초안)",
+  "store": "정관장 예시 매장 1F (가상 도면)",
+  "dist": "플래그십",
+  "loc": "서울 성동구 성수동 (가정)",
+  "height": "3.6",
+  "start": "2027-01-04",
+  "open": "2027-03-08"
+ }
+}

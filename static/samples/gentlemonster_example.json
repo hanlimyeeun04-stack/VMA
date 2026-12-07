@@ -1,0 +1,164 @@
+{
+ "note": "젠틀몬스터 — VMA 실제 파이프라인(로컬 gemma4:12b) 결과",
+ "space": "vma_shell.dxf",
+ "brand": {
+  "brand": "젠틀몬스터",
+  "concept": "",
+  "tier": "luxury",
+  "summary": "젠틀몬스터는 실험적이고 예술적인 공간 연출을 통해 아이웨어를 하나의 오브제처럼 제안하는 브랜드입니다. 감각적인 비주얼과 브랜드 아이덴티티가 결합된 프리미엄 쇼핑 경험을 제공합니다.",
+  "mood": [
+   "아방가르드",
+   "미래지향적",
+   "예술적",
+   "미니멀",
+   "감각적"
+  ],
+  "categories": [
+   {
+    "name": "선글라스",
+    "display": "case",
+    "weight": 3,
+    "hero": true,
+    "examples": [],
+    "note": "브랜드의 대표 상품군으로 가장 높은 비중을 차지합니다.",
+    "source": 2,
+    "price_min": 250000,
+    "price_max": 600000,
+    "price_source": 0,
+    "v_price": 4,
+    "v_symbol": 5,
+    "v_experience": 5,
+    "value_note": "브랜드의 정체성을 상징하는 핵심 상품군으로 가장 높은 노출과 공간 확보가 필요함",
+    "on": true,
+    "photo": {
+     "src": "https://gm-prd-resource.gentlemonster.com/catalog/product/S11005614/74a01184-bcb1-4beb-ab02-8e44cc8b65e3/11005614_D_45.jpg?width=1400",
+     "alt": "선글라스",
+     "page": "https://www.gentlemonster.com/kr/ko/item/S11005614/ggs006r15",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "안경",
+    "display": "case",
+    "weight": 3,
+    "hero": true,
+    "examples": [],
+    "note": "선글라스와 함께 매장의 주력 상품군을 구성합니다.",
+    "source": 2,
+    "price_min": 200000,
+    "price_max": 500000,
+    "price_source": 0,
+    "v_price": 3,
+    "v_symbol": 4,
+    "v_experience": 5,
+    "value_note": "주력 상품군으로서 선글라스와 대등한 수준의 높은 가치를 지님",
+    "on": true,
+    "photo": {
+     "src": "https://gm-prd-resource.gentlemonster.com/catalog/product/S11005241/300dcda5-e20a-4607-8931-2c59b1927ea7/11005241_D_45.jpg?width=1400",
+     "alt": "안경",
+     "page": "https://www.gentlemonster.com/kr/ko/item/S11005241/maisonmargiela-mm312l2",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "스마트 글라스",
+    "display": "case",
+    "weight": 1,
+    "hero": false,
+    "examples": [
+     "Intelligent Eyewear"
+    ],
+    "note": "혁신적인 기술력을 보여주는 특수 상품군입니다.",
+    "source": 2,
+    "price_min": 500000,
+    "price_max": 1000000,
+    "price_source": 0,
+    "v_price": 5,
+    "v_symbol": 3,
+    "v_experience": 4,
+    "value_note": "단가가 가장 높고 기술적 혁신성을 강조해야 하므로 프리미엄 쇼케이스 배치가 적합함",
+    "on": true,
+    "photo": {
+     "src": "https://gm-prd-resource.gentlemonster.com/catalog/product/S11005572/30503b36-efb1-4373-98ef-9da36e613c63/11005572_AFTER_LOOK_BOOK_FIRST_1.jpg?width=1400",
+     "alt": "A female model wearing the Ggs001 01 Black Polyamide framed Square glasses.",
+     "page": "https://www.gentlemonster.com/kr/ko/item/S11005572/ggs00101",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "아이웨어 액세서리",
+    "display": "shelf",
+    "weight": 1,
+    "hero": false,
+    "examples": [],
+    "note": "안경과 조화를 이루는 소품으로 매장 구성을 풍성하게 합니다.",
+    "source": 0,
+    "price_min": 50000,
+    "price_max": 150000,
+    "price_source": 0,
+    "v_price": 1,
+    "v_symbol": 2,
+    "v_experience": 3,
+    "value_note": "매장 구성을 풍성하게 만드는 보조 상품군으로 효율적인 선반 배치가 적합함",
+    "on": true,
+    "photo": null,
+    "valueManual": false
+   }
+  ],
+  "sources": [
+   {
+    "title": "위키백과 · 젠틀몬스터",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%A0%ED%8B%80%EB%AA%AC%EC%8A%A4%ED%84%B0"
+   },
+   {
+    "title": "위키백과 · Gentle Monster",
+    "url": "https://en.wikipedia.org/wiki/Gentle_Monster"
+   }
+  ],
+  "shop": false,
+  "site": false,
+  "model": "gemma4:12b"
+ },
+ "concept": {
+  "axes": {
+   "time": 85,
+   "expr": 90,
+   "exp": 95,
+   "rel": 40,
+   "eco": 30
+  },
+  "why": {
+   "time": "전통적인 안경 제조 방식을 넘어선 실험적이고 미래지향적인 예술적 오브제로서의 접근.",
+   "expr": "아방가르드한 비주얼과 감각적인 연출을 통해 강렬한 브랜드 아이덴티티를 표출.",
+   "exp": "단순 판매를 넘어 예술적 공간 연출을 통해 고객이 머물며 브랜드 세계관에 몰입하게 함.",
+   "rel": "개별적인 프리미엄 쇼핑 경험에 집중하면서도 공간 자체가 하나의 예술적 커뮤니티 역할을 수행.",
+   "eco": "지속가능성보다는 예술적 실험과 감각적인 브랜드 경험이 핵심 가치로 우선시됨."
+  },
+  "src": "AI 추정",
+  "pick": null
+ },
+ "moves": [],
+ "budget": {
+  "visit": 300,
+  "conv": 0.2,
+  "aov": 0,
+  "margin": 0.6,
+  "rent": 0,
+  "labor": 0
+ },
+ "mpHead": {
+  "planner": "VMA 에이전트 (초안)",
+  "store": "젠틀몬스터 예시 매장 1F (가상 도면)",
+  "dist": "플래그십",
+  "loc": "서울 성동구 성수동 (가정)",
+  "height": "3.6",
+  "start": "2027-01-04",
+  "open": "2027-03-08"
+ }
+}

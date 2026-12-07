@@ -1,0 +1,205 @@
+{
+ "note": "케이스티파이 CASETiFY — VMA 실제 파이프라인(로컬 gemma4:12b) 결과",
+ "space": "vma_shell.dxf",
+ "brand": {
+  "brand": "케이스티파이 CASETiFY",
+  "concept": "",
+  "tier": "premium",
+  "summary": "개인화된 커스텀 디자인과 강력한 IP 콜라보레이션을 강조하는 트렌디한 액세서리 편집숍입니다. 다양한 기기 호환성과 라이프스타일 제품군을 통해 브랜드의 확장성을 시각적으로 전달합니다.",
+  "mood": [
+   "트렌디",
+   "힙한",
+   "컬러풀",
+   "개성있는"
+  ],
+  "categories": [
+   {
+    "name": "폰케이스",
+    "display": "shelf",
+    "weight": 3,
+    "hero": true,
+    "examples": [
+     "아이폰 18 케이스",
+     "커스텀 폰케이스"
+    ],
+    "note": "다양한 디자인과 콜라보레이션 제품을 벽면 선반에 배치하여 시각적 임팩트를 극대화합니다.",
+    "source": 1,
+    "price_min": 50000,
+    "price_max": 150000,
+    "price_source": 0,
+    "v_price": 3,
+    "v_symbol": 5,
+    "v_experience": 3,
+    "value_note": "브랜드의 핵심 정체성이자 가장 높은 시각적 임팩트를 제공하는 주력 상품군입니다.",
+    "on": true,
+    "photo": {
+     "src": "https://cdn-image02.casetify.com/img-proxy/png/0/0/350x/ctgimage1.s3.amazonaws.com/cms/image/dfe59d4015317d7b74b13221320291db.png",
+     "alt": "Phone Cases",
+     "page": "https://www.casetify.com/ko_KR/iphone-cases/iphone-18-pro-max-cases",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "맥세이프 액세서리",
+    "display": "table",
+    "weight": 2,
+    "hero": false,
+    "examples": [
+     "맥세이프 액세서리"
+    ],
+    "note": "고객이 직접 만져보고 테스트할 수 있도록 평대 위에 배치합니다.",
+    "source": 1,
+    "price_min": 30000,
+    "price_max": 80000,
+    "price_source": 0,
+    "v_price": 2,
+    "v_symbol": 3,
+    "v_experience": 5,
+    "value_note": "직접적인 체험과 기능 확인이 중요하며, 폰케이스와 결합되는 핵심 보조 상품입니다.",
+    "on": true,
+    "photo": {
+     "src": "https://cdn-image02.casetify.com/img-proxy/png/0/0/350x/ctgimage1.s3.amazonaws.com/cms/raw/4f43c6e60b2e8e3b8d57319f8900ae21.png",
+     "alt": "MagSafe Compatible",
+     "page": "https://www.casetify.com/ko_KR/iphone-cases/iphone-18-pro-max-cases",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "워치 및 이어폰 케이스",
+    "display": "shelf",
+    "weight": 2,
+    "hero": false,
+    "examples": [
+     "무선 이어폰 케이스",
+     "워치밴드 & 케이스"
+    ],
+    "note": "기기별로 구분하여 깔끔하게 선반에 진열합니다.",
+    "source": 1,
+    "price_min": 40000,
+    "price_max": 100000,
+    "price_source": 0,
+    "v_price": 3,
+    "v_symbol": 3,
+    "v_experience": 3,
+    "value_note": "기기별 맞춤형 디자인이 강조되는 상품군으로 안정적인 매출을 견인합니다.",
+    "on": true,
+    "photo": {
+     "src": "https://cdn-image02.casetify.com/img-proxy/png/0/0/350x/ctgimage1.s3.amazonaws.com/cms/image/6e42e0fcd27922c581bdc1028ebdd6ad.png",
+     "alt": "Earbuds Cases",
+     "page": "https://www.casetify.com/ko_KR/iphone-cases/iphone-18-pro-max-cases",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "태블릿 및 랩탑 케이스",
+    "display": "floor",
+    "weight": 1,
+    "hero": false,
+    "examples": [
+     "태블릿 케이스",
+     "랩탑 케이스"
+    ],
+    "note": "크기가 큰 제품이므로 매장 후방이나 바닥 공간을 활용해 안정감 있게 배치합니다.",
+    "source": 1,
+    "price_min": 80000,
+    "price_max": 200000,
+    "price_source": 0,
+    "v_price": 5,
+    "v_symbol": 2,
+    "v_experience": 2,
+    "value_note": "단품 가격이 가장 높고 부피가 커서 매장 내 공간 점유와 프리미엄 배치가 필요합니다.",
+    "on": true,
+    "photo": {
+     "src": "https://cdn-image02.casetify.com/img-proxy/png/0/0/350x/ctgimage1.s3.amazonaws.com/cms/image/a787a5ba100afcb8e54eed61a360fa3f.png",
+     "alt": "Laptop Cases",
+     "page": "https://www.casetify.com/ko_KR/iphone-cases/iphone-18-pro-max-cases",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   },
+   {
+    "name": "라이프스타일 제품",
+    "display": "table",
+    "weight": 1,
+    "hero": false,
+    "examples": [
+     "여행 기프트 카드"
+    ],
+    "note": "기프트 카드나 소품류를 카운터 근처나 평대에 배치하여 추가 구매를 유도합니다.",
+    "source": 1,
+    "price_min": 10000,
+    "price_max": 50000,
+    "price_source": 0,
+    "v_price": 1,
+    "v_symbol": 1,
+    "v_experience": 2,
+    "value_note": "낮은 단가의 소품류로, 고객의 구매 여정 마지막 단계에서 추가 구매를 유도하는 역할입니다.",
+    "on": true,
+    "photo": {
+     "src": "https://cdn-image02.casetify.com/img-proxy/png/0/0/350x/ctgimage1.s3.amazonaws.com/cms/raw/495c8155485ef4c2ec24099a5e554fba.png",
+     "alt": "Travel",
+     "page": "https://www.casetify.com/ko_KR/",
+     "source": "공식 사이트",
+     "kind": "img"
+    },
+    "valueManual": false
+   }
+  ],
+  "sources": [
+   {
+    "title": "공식 사이트 (직접 입력)",
+    "url": "https://www.casetify.com/ko_KR/"
+   },
+   {
+    "title": "위키백과 · 케이스티파이",
+    "url": "https://ko.wikipedia.org/wiki/%EC%BC%80%EC%9D%B4%EC%8A%A4%ED%8B%B0%ED%8C%8C%EC%9D%B4"
+   }
+  ],
+  "shop": false,
+  "site": true,
+  "model": "gemma4:12b"
+ },
+ "concept": {
+  "axes": {
+   "time": 85,
+   "expr": 90,
+   "exp": 70,
+   "rel": 60,
+   "eco": 40
+  },
+  "why": {
+   "time": "트렌디한 IP 콜라보레이션과 최신 기기 호환성을 강조하는 미래지향적이고 감각적인 브랜드 이미지 때문입니다.",
+   "expr": "컬러풀하고 개성 있는 디자인, '힙한' 무드를 시각적으로 극대화하는 대담한 표현 방식을 취하고 있습니다.",
+   "exp": "개인화된 커스텀 옵션을 통해 고객의 취향을 반영하는 몰입형 경험과 빠른 쇼핑의 효율성을 동시에 추구합니다.",
+   "rel": "개인화된 커스텀 제품이 핵심이지만, 트렌디한 편집숍으로서의 공유되는 스타일과 브랜드 팬덤의 커뮤니티성을 내포합니다.",
+   "eco": "지속가능성보다는 트렌드, 디자인, 그리고 강력한 IP 협업을 통한 브랜드 확장성이 핵심 가치로 보입니다."
+  },
+  "src": "AI 추정",
+  "pick": null
+ },
+ "moves": [],
+ "budget": {
+  "visit": 300,
+  "conv": 0.2,
+  "aov": 0,
+  "margin": 0.6,
+  "rent": 0,
+  "labor": 0
+ },
+ "mpHead": {
+  "planner": "VMA 에이전트 (초안)",
+  "store": "케이스티파이 CASETiFY 예시 매장 1F (가상 도면)",
+  "dist": "플래그십",
+  "loc": "서울 성동구 성수동 (가정)",
+  "height": "3.6",
+  "start": "2027-01-04",
+  "open": "2027-03-08"
+ }
+}

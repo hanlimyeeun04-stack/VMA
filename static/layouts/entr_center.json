@@ -1,0 +1,163 @@
+{
+ "name": "[입구] 1개 · 중앙",
+ "source": {
+  "title": "유형 예시 — 입구 변형 (자유형 바탕)",
+  "confidence": "합성 예시 (실제 매장 아님)",
+  "note": "= 자유형 기준"
+ },
+ "W": 12,
+ "H": 9,
+ "rate": 4,
+ "doorIn": {
+  "side": "S",
+  "pos": 6.0,
+  "w": 1.6
+ },
+ "doorOut": "same",
+ "walls": [],
+ "fixtures": [
+  {
+   "type": "table",
+   "label": "쇼윈도 VP 1",
+   "x": 4.5,
+   "y": 7.9,
+   "w": 1.4,
+   "d": 0.6,
+   "role": "VP",
+   "attr": 0.7,
+   "dwell": 12,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "쇼윈도 VP 2",
+   "x": 7.5,
+   "y": 7.9,
+   "w": 1.4,
+   "d": 0.6,
+   "role": "VP",
+   "attr": 0.7,
+   "dwell": 12,
+   "tall": false
+  },
+  {
+   "type": "wall",
+   "label": "벽면 PP (안쪽)",
+   "x": 6.0,
+   "y": 0.25,
+   "w": 3.0,
+   "d": 0.5,
+   "face": "S",
+   "role": "PP",
+   "attr": 0.6,
+   "dwell": 15
+  },
+  {
+   "type": "table",
+   "label": "기둥 PP",
+   "x": 10.4,
+   "y": 5.6,
+   "w": 0.9,
+   "d": 0.9,
+   "shape": "round",
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 12,
+   "tall": true
+  },
+  {
+   "type": "table",
+   "label": "IP 테이블 A",
+   "x": 3.4,
+   "y": 5.0,
+   "w": 1.4,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "IP 원형 B",
+   "x": 7.6,
+   "y": 5.0,
+   "w": 1.2,
+   "d": 1.2,
+   "shape": "round",
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "IP 원형 C",
+   "x": 6.0,
+   "y": 2.6,
+   "w": 1.2,
+   "d": 1.2,
+   "shape": "round",
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "IP 테이블 D",
+   "x": 9.4,
+   "y": 2.8,
+   "w": 1.4,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "IP 테이블 E",
+   "x": 2.6,
+   "y": 2.4,
+   "w": 1.2,
+   "d": 0.7,
+   "attr": 0.45,
+   "tall": false
+  },
+  {
+   "type": "wall",
+   "label": "IP 벽선반 서",
+   "x": 0.25,
+   "y": 3.0,
+   "w": 0.5,
+   "d": 3.6,
+   "face": "E",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "IP 벽선반 동",
+   "x": 11.75,
+   "y": 3.6,
+   "w": 0.5,
+   "d": 3.6,
+   "face": "W",
+   "attr": 0.4
+  },
+  {
+   "type": "counter",
+   "label": "계산대",
+   "x": 0.6,
+   "y": 6.6,
+   "w": 0.6,
+   "d": 1.6,
+   "face": "E",
+   "cap": 1,
+   "dwell": 25
+  },
+  {
+   "type": "fitting",
+   "label": "피팅룸",
+   "x": 11.0,
+   "y": 0.9,
+   "w": 1.6,
+   "d": 1.2,
+   "face": "S",
+   "cap": 2,
+   "dwell": 60
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "file": "type_free.json",
+  "name": "[유형] 자유형·부티크 (입구 중앙)",
+  "group": "type"
+ },
+ {
+  "file": "type_loop.json",
+  "name": "[유형] 순환형 (루프)",
+  "group": "type"
+ },
+ {
+  "file": "type_grid.json",
+  "name": "[유형] 격자형 (곤돌라 4줄)",
+  "group": "type"
+ },
+ {
+  "file": "type_spine.json",
+  "name": "[유형] 스파인형 (깊은 매장)",
+  "group": "type"
+ },
+ {
+  "file": "type_linear.json",
+  "name": "[유형] 복도형 (20×5m, 끝 입구)",
+  "group": "type"
+ },
+ {
+  "file": "entr_left.json",
+  "name": "[입구] 1개 · 왼쪽",
+  "group": "entr"
+ },
+ {
+  "file": "entr_center.json",
+  "name": "[입구] 1개 · 중앙",
+  "group": "entr"
+ },
+ {
+  "file": "entr_right.json",
+  "name": "[입구] 1개 · 오른쪽",
+  "group": "entr"
+ },
+ {
+  "file": "entr_right_partition.json",
+  "name": "[입구] 1개 · 오른쪽 + 가벽",
+  "group": "entr"
+ },
+ {
+  "file": "entr_two.json",
+  "name": "[입구] 2개 · 왼쪽 입구 → 오른쪽 출구",
+  "group": "entr"
+ },
+ {
+  "file": "mixed_front_free_back_grid.json",
+  "name": "[섞인 유형] 앞 자유형 + 뒤 격자형 (14×12m)",
+  "group": "mixed"
+ },
+ {
+  "file": "mixed_left_loop_right_grid.json",
+  "name": "[섞인 유형] 왼쪽 순환형 + 오른쪽 격자형 (18×9m)",
+  "group": "mixed"
+ }
+]

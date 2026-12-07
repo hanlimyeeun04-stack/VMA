@@ -1,0 +1,203 @@
+{
+ "name": "[섞인 유형] 왼쪽 순환형 + 오른쪽 격자형 (18×9m)",
+ "source": {
+  "title": "섞인 유형 예시",
+  "confidence": "합성 예시 (실제 매장 아님)",
+  "note": "왼쪽은 가운데 섬과 세 면 둘레 벽선반(루프), 오른쪽은 세로 곤돌라 3줄과 앞 엔드캡(격자). 문은 두 구역 사이"
+ },
+ "W": 18,
+ "H": 9,
+ "rate": 4,
+ "doorIn": {
+  "side": "S",
+  "pos": 9.0,
+  "w": 1.8
+ },
+ "doorOut": "same",
+ "walls": [],
+ "fixtures": [
+  {
+   "type": "table",
+   "label": "입구 VP",
+   "x": 6.6,
+   "y": 8.0,
+   "w": 1.4,
+   "d": 0.6,
+   "role": "VP",
+   "attr": 0.7,
+   "dwell": 12,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "섬 IP 북",
+   "x": 4.2,
+   "y": 4.1,
+   "w": 3.6,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "섬 IP 남",
+   "x": 4.2,
+   "y": 4.9,
+   "w": 3.6,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "섬 엔드 PP 서",
+   "x": 2.1,
+   "y": 4.5,
+   "w": 0.6,
+   "d": 1.6,
+   "role": "PP",
+   "attr": 0.55,
+   "dwell": 12,
+   "tall": true
+  },
+  {
+   "type": "table",
+   "label": "섬 엔드 PP 동",
+   "x": 6.3,
+   "y": 4.5,
+   "w": 0.6,
+   "d": 1.6,
+   "role": "PP",
+   "attr": 0.55,
+   "dwell": 12,
+   "tall": true
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 서",
+   "x": 0.25,
+   "y": 4.5,
+   "w": 0.5,
+   "d": 5.0,
+   "face": "E",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 북 (왼쪽)",
+   "x": 4.2,
+   "y": 0.25,
+   "w": 6.0,
+   "d": 0.5,
+   "face": "S",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "앞벽 선반 (왼쪽)",
+   "x": 2.6,
+   "y": 8.75,
+   "w": 4.0,
+   "d": 0.5,
+   "face": "N",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 북 (오른쪽)",
+   "x": 14.0,
+   "y": 0.25,
+   "w": 7.0,
+   "d": 0.5,
+   "face": "S",
+   "attr": 0.35
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 동",
+   "x": 17.75,
+   "y": 4.0,
+   "w": 0.5,
+   "d": 5.0,
+   "face": "W",
+   "attr": 0.35
+  },
+  {
+   "type": "counter",
+   "label": "계산대",
+   "x": 17.2,
+   "y": 8.0,
+   "w": 0.6,
+   "d": 1.4,
+   "face": "W",
+   "cap": 1,
+   "dwell": 25
+  },
+  {
+   "type": "table",
+   "label": "곤돌라 1",
+   "x": 11.5,
+   "y": 4.4,
+   "w": 0.7,
+   "d": 5.2,
+   "attr": 0.45,
+   "tall": true
+  },
+  {
+   "type": "table",
+   "label": "엔드캡 PP 1 앞",
+   "x": 11.5,
+   "y": 7.25,
+   "w": 0.7,
+   "d": 0.5,
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 10,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "곤돌라 2",
+   "x": 13.5,
+   "y": 4.4,
+   "w": 0.7,
+   "d": 5.2,
+   "attr": 0.45,
+   "tall": true
+  },
+  {
+   "type": "table",
+   "label": "엔드캡 PP 2 앞",
+   "x": 13.5,
+   "y": 7.25,
+   "w": 0.7,
+   "d": 0.5,
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 10,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "곤돌라 3",
+   "x": 15.5,
+   "y": 4.4,
+   "w": 0.7,
+   "d": 5.2,
+   "attr": 0.45,
+   "tall": true
+  },
+  {
+   "type": "table",
+   "label": "엔드캡 PP 3 앞",
+   "x": 15.5,
+   "y": 7.25,
+   "w": 0.7,
+   "d": 0.5,
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 10,
+   "tall": false
+  }
+ ]
+}

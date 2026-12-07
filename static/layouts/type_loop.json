@@ -1,0 +1,152 @@
+{
+ "name": "[유형] 순환형 (루프)",
+ "source": {
+  "title": "유형 예시 — 순환형·레이스트랙",
+  "confidence": "합성 예시 (실제 매장 아님)",
+  "note": "둘레 벽선반 + 가운데 섬(등 맞댄 테이블 2개)과 양 끝 엔드 PP. 섬을 한 바퀴 도는 주 통로"
+ },
+ "W": 12,
+ "H": 9,
+ "rate": 4,
+ "doorIn": {
+  "side": "S",
+  "pos": 6,
+  "w": 1.6
+ },
+ "doorOut": "same",
+ "walls": [],
+ "fixtures": [
+  {
+   "type": "table",
+   "label": "입구 VP",
+   "x": 6.0,
+   "y": 7.5,
+   "w": 1.2,
+   "d": 0.6,
+   "role": "VP",
+   "attr": 0.7,
+   "dwell": 12,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "섬 IP 북",
+   "x": 6.0,
+   "y": 3.9,
+   "w": 4.4,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "섬 IP 남",
+   "x": 6.0,
+   "y": 4.9,
+   "w": 4.4,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "섬 엔드 PP 서",
+   "x": 3.5,
+   "y": 4.4,
+   "w": 0.6,
+   "d": 1.6,
+   "role": "PP",
+   "attr": 0.55,
+   "dwell": 12,
+   "tall": true
+  },
+  {
+   "type": "table",
+   "label": "섬 엔드 PP 동",
+   "x": 8.5,
+   "y": 4.4,
+   "w": 0.6,
+   "d": 1.6,
+   "role": "PP",
+   "attr": 0.55,
+   "dwell": 12,
+   "tall": true
+  },
+  {
+   "type": "wall",
+   "label": "코너 PP 북서",
+   "x": 1.4,
+   "y": 0.25,
+   "w": 2.0,
+   "d": 0.5,
+   "face": "S",
+   "role": "PP",
+   "attr": 0.55,
+   "dwell": 12
+  },
+  {
+   "type": "wall",
+   "label": "코너 PP 북동",
+   "x": 10.6,
+   "y": 0.25,
+   "w": 2.0,
+   "d": 0.5,
+   "face": "S",
+   "role": "PP",
+   "attr": 0.55,
+   "dwell": 12
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 북",
+   "x": 6.0,
+   "y": 0.25,
+   "w": 6.6,
+   "d": 0.5,
+   "face": "S",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 서",
+   "x": 0.25,
+   "y": 3.8,
+   "w": 0.5,
+   "d": 4.6,
+   "face": "E",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 동",
+   "x": 11.75,
+   "y": 3.8,
+   "w": 0.5,
+   "d": 4.6,
+   "face": "W",
+   "attr": 0.4
+  },
+  {
+   "type": "counter",
+   "label": "계산대",
+   "x": 11.0,
+   "y": 7.6,
+   "w": 0.6,
+   "d": 1.4,
+   "face": "W",
+   "cap": 1,
+   "dwell": 25
+  },
+  {
+   "type": "fitting",
+   "label": "피팅룸",
+   "x": 1.0,
+   "y": 7.6,
+   "w": 1.4,
+   "d": 1.2,
+   "face": "E",
+   "cap": 2,
+   "dwell": 60
+  }
+ ]
+}

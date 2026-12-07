@@ -1,0 +1,5 @@
+[
+ { "file": "room_concept_store.json", "name": "ROOM Concept Store (방콕 · 160㎡ · 치수 신뢰 높음)" },
+ { "file": "creme_boutique.json", "name": "Crème Boutique 1층 (자싱 · 곡선 가벽 · 신뢰 중간)" },
+ { "file": "paulus_bookshop.json", "name": "Paulus Bookshop 1층 (리스본 · 소형 서점 · 신뢰 낮음)" }
+]

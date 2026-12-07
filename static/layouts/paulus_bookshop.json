@@ -1,0 +1,92 @@
+{
+ "name": "Paulus Bookshop 1층 (리스본)",
+ "source": {
+  "title": "Paulus Bookshop / Site Specific Arquitectura (2013)",
+  "url": "https://www.archdaily.com/391916/paulus-bookshop-site-specific-arquitectura",
+  "area": "면적 표기 없음",
+  "confidence": "낮음 — 도면에 축척이 없어 도면 속 사람 그림(어깨 폭 약 0.6m)으로 약 6.5 × 5.2m 추정. 바닥의 타원 무늬는 집기가 아니라고 보고 생략, 계산대는 도면에서 확인되지 않아 넣지 않음",
+  "note": "작은 서점. 남쪽 문 하나. 서쪽·북쪽·동쪽 벽 서가와 가운데 긴 테이블, 쇼윈도 받침 두 개. 동쪽 계단·사무 공간은 고객 영역에서 제외. VMD 역할(추정): 쇼윈도 받침 = VP, 중앙 테이블 = PP(신간·추천 평대), 벽 서가 = IP."
+ },
+ "W": 6.5,
+ "H": 5.2,
+ "rate": 2,
+ "doorIn": {
+  "side": "S",
+  "pos": 3.1,
+  "w": 0.9
+ },
+ "doorOut": "same",
+ "walls": [],
+ "fixtures": [
+  {
+   "type": "wall",
+   "label": "서가 서",
+   "x": 0.15,
+   "y": 2.4,
+   "w": 0.3,
+   "d": 4.0,
+   "face": "E",
+   "attr": 0.5,
+   "dwell": 25,
+   "role": "IP"
+  },
+  {
+   "type": "wall",
+   "label": "서가 북",
+   "x": 3.25,
+   "y": 0.15,
+   "w": 5.6,
+   "d": 0.3,
+   "face": "S",
+   "attr": 0.5,
+   "dwell": 25,
+   "role": "IP"
+  },
+  {
+   "type": "wall",
+   "label": "서가 동",
+   "x": 6.35,
+   "y": 3.3,
+   "w": 0.3,
+   "d": 2.2,
+   "face": "W",
+   "attr": 0.4,
+   "dwell": 20,
+   "role": "IP"
+  },
+  {
+   "type": "table",
+   "label": "중앙 테이블",
+   "x": 3.2,
+   "y": 1.75,
+   "w": 3.6,
+   "d": 1.2,
+   "attr": 0.6,
+   "dwell": 20,
+   "tall": false,
+   "role": "PP"
+  },
+  {
+   "type": "table",
+   "label": "쇼윈도 받침 1",
+   "x": 2.15,
+   "y": 4.85,
+   "w": 0.55,
+   "d": 0.4,
+   "attr": 0.2,
+   "tall": false,
+   "role": "VP"
+  },
+  {
+   "type": "table",
+   "label": "쇼윈도 받침 2",
+   "x": 4.4,
+   "y": 4.85,
+   "w": 0.55,
+   "d": 0.4,
+   "attr": 0.2,
+   "tall": false,
+   "role": "VP"
+  }
+ ]
+}

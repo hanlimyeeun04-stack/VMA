@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: vma
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false        # Render 화면에서 직접 입력 (코드에 넣지 않음)
+      - key: VMA_MODEL
+        value: openai/gpt-oss-120b
+      - key: RATE_PER_HOUR
+        value: "30"
+      - key: DAILY_AI_LIMIT
+        value: "300"

@@ -1,0 +1,294 @@
+{
+ "note": "VMA 예시 — 이솝 Aesop. 상품군 · 예시 제품 · 가격 · 사진은 이솝 코리아 공식 사이트(kr.aesop.com, 2026-12-07 확인). 도면은 가상의 빈 공간(7.2×14.4m), 값어치 근거 · 가치 축은 추정값, 예산은 가정값",
+ "space": "aesop_example.dxf",
+ "brand": {
+  "brand": "이솝 Aesop",
+  "concept": "도시 속 조용한 약국 같은 플래그십",
+  "tier": "luxury",
+  "tierPick": "premium",
+  "summary": "",
+  "mood": [
+   "고요함",
+   "미니멀리즘",
+   "약국",
+   "정제된",
+   "자연주의"
+  ],
+  "sources": [
+   {
+    "title": "이솝 코리아 · 핸드 & 바디",
+    "url": "https://kr.aesop.com/kr/hand-body/"
+   },
+   {
+    "title": "이솝 코리아 · 스킨 케어",
+    "url": "https://kr.aesop.com/kr/skin-care/"
+   },
+   {
+    "title": "이솝 코리아 · 향수",
+    "url": "https://kr.aesop.com/kr/fragrance/"
+   },
+   {
+    "title": "이솝 코리아 · 홈",
+    "url": "https://kr.aesop.com/kr/home-fragrance/"
+   },
+   {
+    "title": "이솝 코리아 · 헤어",
+    "url": "https://kr.aesop.com/kr/hair/"
+   },
+   {
+    "title": "이솝 코리아 · 트래블",
+    "url": "https://kr.aesop.com/kr/travel/"
+   },
+   {
+    "title": "이솝 코리아 · 기프트",
+    "url": "https://kr.aesop.com/kr/gifts/"
+   }
+  ],
+  "shop": false,
+  "site": true,
+  "categories": [
+   {
+    "name": "핸드 & 바디",
+    "display": "table",
+    "weight": 3,
+    "hero": true,
+    "price_min": 42000,
+    "price_max": 180000,
+    "price_source": 1,
+    "examples": [
+     "레저렉션 아로마틱 핸드 워시",
+     "레버런스 아로마틱 핸드 워시",
+     "레저렉션 아로마틱 핸드 밤",
+     "제라늄 리프 바디 클렌저"
+    ],
+    "note": "핸드 워시 & 밤 · 바 솝 · 바디 클렌저 & 스크럽 · 바디 밤 & 오일 · 데오도란트 · 케어 키트",
+    "source": 1,
+    "on": true,
+    "photo": {
+     "src": "https://kr.aesop.com/dw/image/v2/AARM_PRD/on/demandware.static/-/Sites-aesop-master-catalog/ko_KR/dw1ba88653/images/products/BT13/Aesop_Hand_Resurrection_Aromatique_Hand_Wash_500mL_Web_Front_2000x2000px.webp?sw=480&sfrm=png&q=80&bgcolor=fffef2",
+     "page": "https://kr.aesop.com/kr/hand-body/hand-washes-balms/resurrection-aromatique-hand-wash/BT13.html",
+     "source": "Aesop 공식 사이트",
+     "license": ""
+    },
+    "v_price": 2,
+    "v_symbol": 5,
+    "v_experience": 5,
+    "value_note": "매장 세면대에서 바로 써 보는, 브랜드를 가장 먼저 알리는 상품군"
+   },
+   {
+    "name": "스킨 케어",
+    "display": "shelf",
+    "weight": 3,
+    "hero": false,
+    "price_min": 29000,
+    "price_max": 172000,
+    "price_source": 2,
+    "examples": [
+     "퓨리파잉 페이셜 엑스폴리언트 페이스트",
+     "루센트 페이셜 컨센트레이트",
+     "비 트리플 씨 페이셜 밸런싱 젤",
+     "시킹 사일런스 페이셜 하이드레이터"
+    ],
+    "note": "클렌저 · 토너 · 컨센트레이트 & 세럼 · 모이스처라이저 · 립 & 아이 · 선 케어 · 각질 제거 & 마스크 · 쉐이빙",
+    "source": 2,
+    "on": true,
+    "photo": {
+     "src": "https://kr.aesop.com/dw/image/v2/AARM_PRD/on/demandware.static/-/Sites-aesop-master-catalog/default/dwc132ad8d/images/products/SK33/Aesop_Skin_Purifying_Facial_Exfoliant_Paste_Web_75mL_Front_A_2000x2000px.webp?sw=480&sfrm=png&q=80&bgcolor=fffef2",
+     "page": "https://kr.aesop.com/kr/aesop-skin-finder/purifying-facial-exfoliant-paste/SK33.html",
+     "source": "Aesop 공식 사이트",
+     "license": ""
+    },
+    "v_price": 3,
+    "v_symbol": 4,
+    "v_experience": 4,
+    "value_note": "피부 상태 상담과 함께 파는 핵심 라인 — 약장처럼 갈색 병을 줄 세운다"
+   },
+   {
+    "name": "향수",
+    "display": "case",
+    "weight": 2,
+    "hero": true,
+    "price_min": 49000,
+    "price_max": 245000,
+    "price_source": 3,
+    "examples": [
+     "테싯 트루스 오 드 퍼퓸",
+     "언포어신, 아에르 오 드 퍼퓸",
+     "인타이어리 오르너 오 드 퍼퓸",
+     "로즈 어라이즈 오 드 퍼퓸"
+    ],
+    "note": "플로럴 · 프레시 · 우디 · 앰버리 · 오 드 퍼퓸 50mL 245,000원 · 앤솔러지 시향 세트",
+    "source": 3,
+    "on": true,
+    "photo": {
+     "src": "https://kr.aesop.com/dw/image/v2/AARM_PRD/on/demandware.static/-/Sites-aesop-master-catalog/ko_KR/dwb8319edb/images/products/FR41/Aesop_Fragrance_Tacit_Truths_Eau_de_Parfum_50mL_NGL_Front_1_2000x2000px.webp?sw=480&sfrm=png&q=80&bgcolor=fffef2",
+     "page": "https://kr.aesop.com/kr/fragrance/fresh/tacit-truths-eau-de-parfum/FR41.html",
+     "source": "Aesop 공식 사이트",
+     "license": ""
+    },
+    "v_price": 5,
+    "v_symbol": 3,
+    "v_experience": 4,
+    "value_note": "객단가가 가장 높고 시향 · 상담이 필요한 라인"
+   },
+   {
+    "name": "홈",
+    "display": "shelf",
+    "weight": 1,
+    "hero": false,
+    "price_min": 43000,
+    "price_max": 260000,
+    "price_source": 4,
+    "examples": [
+     "올루스 아로마틱 룸 스프레이",
+     "카게로우 아로마틱 인센스",
+     "사라시나 아로마틱 인센스",
+     "브라스 오일 버너"
+    ],
+    "note": "룸 스프레이 · 인센스 · 캔들 · 오일 버너 블렌드 · 디자인 오브제 · 탈취제",
+    "source": 4,
+    "on": true,
+    "photo": {
+     "src": "https://kr.aesop.com/dw/image/v2/AARM_PRD/on/demandware.static/-/Sites-aesop-master-catalog/default/dw06aac3e8/images/products/HM14/Aesop_Home_Kagerou_Aromatique_Incense_Web_Front_2000x2000px.webp?sw=480&sfrm=png&q=80&bgcolor=fffef2",
+     "page": "https://kr.aesop.com/kr/home-fragrance/incense/kagerou-aromatique-incense/HM14.html",
+     "source": "Aesop 공식 사이트",
+     "license": ""
+    },
+    "v_price": 3,
+    "v_symbol": 3,
+    "v_experience": 3,
+    "value_note": "공간의 향을 정하는 감성 상품 — 선물 수요"
+   },
+   {
+    "name": "헤어",
+    "display": "shelf",
+    "weight": 2,
+    "hero": false,
+    "price_min": 23000,
+    "price_max": 69000,
+    "price_source": 5,
+    "examples": [
+     "샴푸",
+     "컨디셔너",
+     "볼류마이징 샴푸",
+     "바이올렛 리프 헤어 밤",
+     "테임 헤어 세럼"
+    ],
+    "note": "샴푸 & 컨디셔너 · 헤어 트리트먼트 · 그루밍",
+    "source": 5,
+    "on": true,
+    "photo": {
+     "src": "https://kr.aesop.com/dw/image/v2/AARM_PRD/on/demandware.static/-/Sites-aesop-master-catalog/ko_KR/dw159ce7a5/images/products/HR31/Aesop_Hair_Shampoo_100mL_Web_Front_2000x2000px.webp?sw=480&sfrm=png&q=80&bgcolor=fffef2",
+     "page": "https://kr.aesop.com/kr/hair/shampoo-conditioner/shampoo/HR31.html",
+     "source": "Aesop 공식 사이트",
+     "license": ""
+    },
+    "v_price": 2,
+    "v_symbol": 2,
+    "v_experience": 2,
+    "value_note": "재구매가 많은 일상 소모품"
+   },
+   {
+    "name": "트래블",
+    "display": "shelf",
+    "weight": 1,
+    "hero": false,
+    "price_min": 42000,
+    "price_max": 191000,
+    "price_source": 6,
+    "examples": [
+     "어라이벌",
+     "레버런스 듀엣",
+     "제라늄 리프 듀엣",
+     "파슬리 씨드 안티 옥시던트 스킨 케어 키트"
+    ],
+    "note": "기내 필수품 · 출퇴근 필수품 · 트래블 키트",
+    "source": 6,
+    "on": true,
+    "photo": {
+     "src": "https://kr.aesop.com/dw/image/v2/AARM_PRD/on/demandware.static/-/Sites-aesop-master-catalog/ko_KR/dw942e9045/images/products/APB109/Aesop_Kits_Reverence_Duet_Web_Front_A_2000x2000px.webp?sw=480&sfrm=png&q=80&bgcolor=fffef2",
+     "page": "https://kr.aesop.com/kr/hand-body/hand-body-care-kits/reverence-duet/APB109.html",
+     "source": "Aesop 공식 사이트",
+     "license": ""
+    },
+    "v_price": 2,
+    "v_symbol": 2,
+    "v_experience": 2,
+    "value_note": "작은 용량 · 키트 — 계산대 옆 추가 구매"
+   },
+   {
+    "name": "기프트",
+    "display": "shelf",
+    "weight": 1,
+    "hero": false,
+    "price_min": 42000,
+    "price_max": 678000,
+    "price_source": 7,
+    "examples": [
+     "더 발리즈",
+     "트러스티드 컴패니언즈",
+     "언와인딩 인도어즈",
+     "암스 아웃스트레치드"
+    ],
+    "note": "시즈널 기프트 키트 · 시그니처 제품 · 기프트 번들 · 홈 케어 · 트래블 기프트",
+    "source": 7,
+    "on": true,
+    "photo": {
+     "src": "https://kr.aesop.com/dw/image/v2/AARM_PRD/on/demandware.static/-/Sites-aesop-master-catalog/ko_KR/dwad8a22c9/images/products/APB412/Aesop_Kits_Gift_Kits_2026_Arms_Outstretched_NGL_Front_With_Product_Baseline_2000x2000px.webp?sw=480&sfrm=png&q=80&bgcolor=fffef2",
+     "page": "https://kr.aesop.com/kr/gifts/seasonal-gift-kits/arms-outstretched/APB412.html",
+     "source": "Aesop 공식 사이트",
+     "license": ""
+    },
+    "v_price": 3,
+    "v_symbol": 1,
+    "v_experience": 1,
+    "value_note": "시즌마다 바뀌는 기프트 키트 — 선물 수요"
+   }
+  ]
+ },
+ "concept": {
+  "axes": {
+   "time": 40,
+   "expr": 20,
+   "exp": 85,
+   "rel": 30,
+   "eco": 80
+  },
+  "why": {
+   "time": "전통적인 약국 컨셉을 현대적 미학으로 재해석하여 고전과 현대의 균형을 유지함.",
+   "expr": "도시의 소음에서 벗어난 정적인 분위기와 절제된 미니멀리즘을 극대화함.",
+   "exp": "제품의 제형과 향을 깊이 있게 경험하며 머무르는 힐링의 공간을 지향함.",
+   "rel": "개인적인 치유와 정적인 경험에 집중하며 프라이빗한 감각을 강조함.",
+   "eco": "자연주의 무드와 제품의 기능성이 조화를 이루는 지속가능한 가치를 내포함."
+  },
+  "src": "AI 추정",
+  "pick": "sanctuary"
+ },
+ "moves": [
+  {
+   "v": 0,
+   "name": "C · 헤어 · 벽 선반",
+   "set": {
+    "y": 12.4
+   },
+   "why": "입구 벽과 0.3m 틈 → 0.8m 띄워 통로 확보"
+  }
+ ],
+ "budget": {
+  "visit": 4500,
+  "conv": 14,
+  "aov": 110000,
+  "margin": 50,
+  "rent": 8000000,
+  "labor": 10000000
+ },
+ "mpHead": {
+  "planner": "VMA 에이전트 (초안)",
+  "store": "이솝 예시 매장 1F (가상 도면)",
+  "dist": "플래그십",
+  "loc": "서울 성동구 성수동 (가정)",
+  "height": "3.6",
+  "start": "2027-01-04",
+  "open": "2027-03-08"
+ }
+}

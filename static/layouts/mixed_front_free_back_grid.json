@@ -1,0 +1,231 @@
+{
+ "name": "[섞인 유형] 앞 자유형 + 뒤 격자형 (14×12m)",
+ "source": {
+  "title": "섞인 유형 예시",
+  "confidence": "합성 예시 (실제 매장 아님)",
+  "note": "앞쪽은 쇼윈도 VP와 흩어진 IP 테이블(부티크), 뒤쪽은 가로 곤돌라 3줄과 엔드캡 PP(격자). 두 구역 사이에 1.7m 빈 통로"
+ },
+ "W": 14,
+ "H": 12,
+ "rate": 4,
+ "doorIn": {
+  "side": "S",
+  "pos": 7.0,
+  "w": 1.8
+ },
+ "doorOut": "same",
+ "walls": [],
+ "fixtures": [
+  {
+   "type": "table",
+   "label": "쇼윈도 VP 서",
+   "x": 4.0,
+   "y": 11.2,
+   "w": 1.6,
+   "d": 0.6,
+   "role": "VP",
+   "attr": 0.7,
+   "dwell": 12,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "쇼윈도 VP 동",
+   "x": 10.0,
+   "y": 11.2,
+   "w": 1.6,
+   "d": 0.6,
+   "role": "VP",
+   "attr": 0.7,
+   "dwell": 12,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "앞 IP 테이블 1",
+   "x": 3.6,
+   "y": 8.6,
+   "w": 1.4,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "앞 IP 원형 2",
+   "x": 7.0,
+   "y": 9.0,
+   "w": 1.2,
+   "d": 1.2,
+   "shape": "round",
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "앞 IP 테이블 3",
+   "x": 10.6,
+   "y": 8.4,
+   "w": 1.4,
+   "d": 0.8,
+   "attr": 0.5,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "기둥 PP",
+   "x": 12.3,
+   "y": 7.4,
+   "w": 0.9,
+   "d": 0.9,
+   "shape": "round",
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 12,
+   "tall": true
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 서 (앞)",
+   "x": 0.25,
+   "y": 9.0,
+   "w": 0.5,
+   "d": 3.6,
+   "face": "E",
+   "attr": 0.4
+  },
+  {
+   "type": "wall",
+   "label": "벽선반 서 (뒤)",
+   "x": 0.25,
+   "y": 3.2,
+   "w": 0.5,
+   "d": 4.8,
+   "face": "E",
+   "attr": 0.35
+  },
+  {
+   "type": "wall",
+   "label": "뒷벽 선반",
+   "x": 7.0,
+   "y": 0.25,
+   "w": 12.0,
+   "d": 0.5,
+   "face": "S",
+   "attr": 0.35
+  },
+  {
+   "type": "counter",
+   "label": "계산대",
+   "x": 13.4,
+   "y": 10.4,
+   "w": 0.6,
+   "d": 1.6,
+   "face": "W",
+   "cap": 1,
+   "dwell": 25
+  },
+  {
+   "type": "table",
+   "label": "곤돌라 1",
+   "x": 7.0,
+   "y": 1.8,
+   "w": 7.6,
+   "d": 0.6,
+   "attr": 0.45,
+   "tall": true
+  },
+  {
+   "type": "table",
+   "label": "엔드캡 PP 1 서",
+   "x": 2.85,
+   "y": 1.8,
+   "w": 0.5,
+   "d": 0.6,
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 10,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "엔드캡 PP 1 동",
+   "x": 11.15,
+   "y": 1.8,
+   "w": 0.5,
+   "d": 0.6,
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 10,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "곤돌라 2",
+   "x": 7.0,
+   "y": 3.4,
+   "w": 7.6,
+   "d": 0.6,
+   "attr": 0.45,
+   "tall": true
+  },
+  {
+   "type": "table",
+   "label": "엔드캡 PP 2 서",
+   "x": 2.85,
+   "y": 3.4,
+   "w": 0.5,
+   "d": 0.6,
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 10,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "엔드캡 PP 2 동",
+   "x": 11.15,
+   "y": 3.4,
+   "w": 0.5,
+   "d": 0.6,
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 10,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "곤돌라 3",
+   "x": 7.0,
+   "y": 5.0,
+   "w": 7.6,
+   "d": 0.6,
+   "attr": 0.45,
+   "tall": true
+  },
+  {
+   "type": "table",
+   "label": "엔드캡 PP 3 서",
+   "x": 2.85,
+   "y": 5.0,
+   "w": 0.5,
+   "d": 0.6,
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 10,
+   "tall": false
+  },
+  {
+   "type": "table",
+   "label": "엔드캡 PP 3 동",
+   "x": 11.15,
+   "y": 5.0,
+   "w": 0.5,
+   "d": 0.6,
+   "role": "PP",
+   "attr": 0.5,
+   "dwell": 10,
+   "tall": false
+  }
+ ]
+}
