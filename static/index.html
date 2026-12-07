@@ -258,6 +258,18 @@ label.inline { display: inline-flex; align-items: center; gap: 6px; }
 .v3tools { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; z-index: 2; }
 .v3tools button { font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.45); color: #fff; cursor: pointer; }
 .v3tools button.on { background: #fff; color: #111; }
+.airender { margin-top: 18px; padding: 18px 20px; display: grid; gap: 12px; }
+.arhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.arhead h3 { margin: 4px 0 6px; font-size: 18px; }
+.arhead p { margin: 0; max-width: 620px; }
+#arMsg:empty { display: none; }
+.argrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.argrid figure { margin: 0; display: grid; gap: 8px; }
+.argrid .pair { display: grid; grid-template-columns: 1fr; gap: 6px; position: relative; }
+.argrid img { width: 100%; border-radius: 10px; display: block; background: #111; }
+.argrid .src { position: absolute; left: 8px; bottom: 8px; width: 28%; border: 2px solid rgba(255,255,255,.7); border-radius: 6px; }
+.argrid figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--mute); }
+.argrid figcaption a { color: var(--ink); }
 .v3note { position: absolute; bottom: 8px; left: 12px; margin: 0; font-size: 11px; color: rgba(255,255,255,.7); pointer-events: none; }
 .edstage .hint { margin-top: 8px; text-align: center; }
 .slides { display: grid; gap: 10px; align-content: start; max-height: 78vh; overflow-y: auto; padding: 4px 2px; }
@@ -680,6 +692,12 @@ table.bdt a { color: var(--ink); }
       <aside class="slides" id="slides" aria-label="배치안"></aside>
       <div class="panel edstage"><div id="ly3d" class="ly3d" hidden><div class="v3tools"><button type="button" data-cam="iso" class="on">비스듬히</button><button type="button" data-cam="entry">입구에서</button><button type="button" data-cam="top">위에서</button><button type="button" id="v3Save">이미지 저장</button></div></div><canvas id="ecv" tabindex="0" aria-label="배치 편집 평면"></canvas><span class="edcheck" id="edCheck" role="status" style="display:block;margin:8px 0 0"></span><p class="hint" id="edHint"></p></div>
       <aside class="panel props" id="props" aria-label="속성"></aside>
+    </div>
+    <div class="panel airender" id="aiRender">
+      <div class="arhead"><div><p class="eyebrow">AI 예상 이미지</p><h3>이 배치를 실제로 시공하면</h3><p class="mute small">지금 배치안을 입구에서 본 3D 화면을 AI가 실사 사진처럼 다시 그려요. 집기 자리와 구도는 그대로, 소재 · 조명 · 무드는 콘셉트대로.</p></div>
+        <button class="btn primary" id="arGo" type="button">예상 이미지 만들기</button></div>
+      <p class="mute small" id="arMsg" role="status"></p>
+      <div class="argrid" id="arList"></div>
     </div>
   </div>
 </section>

@@ -10,6 +10,9 @@
   RATE_PER_HOUR      (선택) IP 하나가 한 시간에 쓸 수 있는 AI 요청 수, 기본 30 (브랜드 하나 분석에 2~3회)
   DAILY_AI_LIMIT     (선택) 서버 전체 하루 AI 요청 상한 (요금 보호), 기본 300
   NAVER_CLIENT_ID / NAVER_CLIENT_SECRET (선택) 네이버 쇼핑 검색
+  CF_ACCOUNT_ID / CF_API_TOKEN (선택) Cloudflare Workers AI — AI 예상 이미지 (무료 하루 10,000 뉴런)
+  RENDER_PER_HOUR    (선택) IP 하나가 한 시간에 만들 수 있는 예상 이미지 수, 기본 6
+  RENDER_DAILY       (선택) 서버 전체 하루 예상 이미지 상한, 기본 60
 """
 import hashlib
 import json
@@ -25,6 +28,7 @@ from fastapi.staticfiles import StaticFiles
 
 import llm
 import netsafe
+import render as ai_render
 import vma_brand
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,6 +37,9 @@ MAX_BODY = 64_000  # 요청 본문 상한 (바이트)
 RATE_PER_HOUR = int(os.environ.get("RATE_PER_HOUR", "30"))
 IMG_PER_HOUR = int(os.environ.get("IMG_PER_HOUR", "40"))
 DAILY_AI_LIMIT = int(os.environ.get("DAILY_AI_LIMIT", "300"))
+RENDER_PER_HOUR = int(os.environ.get("RENDER_PER_HOUR", "6"))
+RENDER_DAILY = int(os.environ.get("RENDER_DAILY", "60"))
+RENDER_BODY = 3_600_000  # 예상 이미지 요청: 3D 화면 JPEG 포함
 CACHE_TTL = int(os.environ.get("CACHE_TTL", str(24 * 3600)))
 
 app = FastAPI(title="VMA — Visual Merchandising Agent", docs_url=None, redoc_url=None, openapi_url=None)
@@ -42,6 +49,7 @@ _lock = threading.Lock()
 # ------------------------------------------------------------ 사용량 제한
 _hits = defaultdict(deque)  # (ip, 종류) → 요청 시각들
 _daily = {"day": date.today(), "n": 0}
+_rdaily = {"day": date.today(), "n": 0}
 
 
 def _client_ip(request: Request):
@@ -60,13 +68,15 @@ def _rate_ok(ip, kind, per_hour):
         return True
 
 
-def _daily_ok():
+def _daily_ok(d=None, limit=None):
+    d = _daily if d is None else d
+    limit = DAILY_AI_LIMIT if limit is None else limit
     with _lock:
-        if _daily["day"] != date.today():
-            _daily.update(day=date.today(), n=0)
-        if _daily["n"] >= DAILY_AI_LIMIT:
+        if d["day"] != date.today():
+            d.update(day=date.today(), n=0)
+        if d["n"] >= limit:
             return False
-        _daily["n"] += 1
+        d["n"] += 1
         return True
 
 
@@ -102,9 +112,9 @@ def _err(code, msg):
     return JSONResponse({"error": msg}, status_code=code)
 
 
-async def _body(request: Request):
+async def _body(request: Request, limit=MAX_BODY):
     raw = await request.body()
-    if len(raw) > MAX_BODY:
+    if len(raw) > limit:
         raise ValueError("요청이 너무 커요")
     q = json.loads(raw or b"{}")
     if not isinstance(q, dict):
@@ -176,6 +186,33 @@ async def material(request: Request):
                            fail_msg="소재 만들기에 실패했어요")
 
 
+@app.post("/vma/render")
+async def render_view(request: Request):
+    """3D 배치 화면 → 실사 예상 이미지. 결과가 크므로 캐시하지 않고, 하루 상한을 따로 둔다."""
+    try:
+        q = await _body(request, RENDER_BODY)
+    except ValueError as e:
+        return _err(400, str(e))
+    if not ai_render.configured():
+        return _err(503, "AI 예상 이미지는 아직 준비 중이에요 (서버에 Cloudflare 키가 없어요)")
+    if not _rate_ok(_client_ip(request), "render", RENDER_PER_HOUR):
+        return _err(429, "예상 이미지는 한 시간에 %d장까지예요. 잠시 뒤 다시 시도해 주세요" % RENDER_PER_HOUR)
+    if not _daily_ok(_rdaily, RENDER_DAILY):
+        return _err(503, "오늘 예상 이미지 사용량이 모두 찼어요. 내일 다시 시도해 주세요")
+
+    def go():
+        try:
+            return JSONResponse(ai_render.render(q))
+        except ValueError as e:
+            return _err(400, str(e))
+        except ai_render.RenderError as e:
+            return _err(502, str(e))
+        except Exception as e:
+            print(f"[render] {type(e).__name__}: {e}", flush=True)
+            return _err(502, "예상 이미지 만들기에 실패했어요")
+    return await _threaded(go)
+
+
 @app.post("/vma/images")
 async def images(request: Request):
     try:
@@ -189,7 +226,7 @@ async def images(request: Request):
 
 @app.get("/healthz")
 def healthz():
-    return {"ok": True, "model": llm.MODEL, "key": bool(os.environ.get("GROQ_API_KEY"))}
+    return {"ok": True, "model": llm.MODEL, "key": bool(os.environ.get("GROQ_API_KEY")), "render": ai_render.configured()}
 
 
 async def _threaded(fn, *a, **kw):

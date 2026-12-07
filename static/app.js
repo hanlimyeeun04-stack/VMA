@@ -2314,6 +2314,36 @@ $('#ly3d').addEventListener('click', (e) => {
   if (b.id === 'v3Save') { const u = V3.mod.snapshot(); if (u) { const a = document.createElement('a'); a.href = u; a.download = `${(ST.brand && ST.brand.brand) || 'vma'}_${(curV() && curV().name) || '배치'}_3d.png`; a.click(); } return; }
   V3.cam = b.dataset.cam; V3.mod.setView(V3.cam); $('#ly3d').querySelectorAll('[data-cam]').forEach((x) => x.classList.toggle('on', x === b));
 });
+/* 3 추천 배치 — AI 예상 이미지: 입구 시점 3D 화면 → 서버(/vma/render) → 실사 예상 이미지 */
+const AR = { busy: false, list: [] };
+function arJpeg(png, maxW = 1024) { // 3D 화면 PNG → 4:3 JPEG (요청 크기 줄이기)
+  return new Promise((ok, no) => { const im = new Image(); im.onload = () => { const W = Math.min(maxW, im.width), H = Math.round(W * 3 / 4 / 16) * 16, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const sh = Math.min(im.height, im.width * 3 / 4), sy = (im.height - sh) / 2; c.getContext('2d').drawImage(im, 0, sy, im.width, sh, 0, 0, W, H); ok({ url: c.toDataURL('image/jpeg', 0.88), w: W, h: H }); }; im.onerror = no; im.src = png; });
+}
+function arRender() {
+  $('#arList').innerHTML = AR.list.map((r, i) => `<figure><div class="pair"><img src="${r.image}" alt="AI 예상 이미지 ${i + 1}"><img class="src" src="${r.src}" alt="원래 3D 화면"></div>
+    <figcaption><span>${esc(r.name)}</span><a href="${r.image}" download="${esc(r.file)}">저장</a></figcaption></figure>`).join('');
+}
+$('#arGo').addEventListener('click', async () => {
+  const V = curV(); if (!V || AR.busy) return;
+  const msg = (t) => { $('#arMsg').textContent = t; };
+  if (!V3.on) { V3.on = true; if (!$('#edTools').hidden) $('#lyEdit').click(); await v3Apply(); }
+  if (!V3.mod) { msg('3D 화면을 열 수 없어서 예상 이미지를 만들 수 없어요.'); return; }
+  AR.busy = true; $('#arGo').disabled = true; msg('입구 시점 3D 화면을 찍고, AI가 실사 이미지로 다시 그리는 중이에요 (20~60초)');
+  try {
+    const prev = V3.cam; V3.mod.setView('entry'); const png = V3.mod.snapshot(); V3.mod.setView(prev);
+    const shot = await arJpeg(png), d = ST.brand || {}, M = matNow(), A = curArch(), K = curKit();
+    const mt = (k) => [M[k].ko, M[k].spec].filter(Boolean).join(', ');
+    const r = await fetch('/vma/render', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: shot.url, w: shot.w, h: shot.h, brand: d.brand, concept: d.concept, mood: d.mood,
+      materials: { floor: mt('floor'), wall: mt('wall'), fix: mt('fix'), accent: mt('accent') }, light: K ? `${K.kelvin}K` : A ? A.light : '' }) });
+    if (r.status === 404 || r.status === 405) throw new Error('AI 예상 이미지는 VMA 서버에서만 동작해요.');
+    const res = await r.json(); if (!r.ok || res.error) throw new Error(res.error || '예상 이미지를 만들지 못했어요');
+    const name = `${d.brand || 'VMA'} · ${V.name || '배치안'}`;
+    AR.list.unshift({ image: res.image, src: shot.url, name, file: `${d.brand || 'vma'}_${V.name || '배치'}_AI예상.${res.image.startsWith('data:image/png') ? 'png' : 'jpg'}` }); AR.list = AR.list.slice(0, 6);
+    arRender(); msg('왼쪽 아래 작은 그림이 원래 3D 화면이에요. 집기를 고친 뒤 다시 누르면 새 이미지가 추가돼요.');
+  } catch (err) { msg(err.message || String(err)); }
+  AR.busy = false; $('#arGo').disabled = false;
+});
 function assignHtml(P) {
   const its = P.items.filter((o) => o.products && o.products.length);
   if (!its.length) return '';
