@@ -2083,14 +2083,14 @@ const MATS = {
     wood: { ko: '원목 마루', hex: '#9C7350', kind: 'wood' }, terrazzo: { ko: '테라조', hex: '#D9D3C7', kind: 'terrazzo' }, tile: { ko: '포세린 타일', hex: '#CFCBC4', kind: 'tile' },
     stone: { ko: '트래버틴 석재', hex: '#D8C8AE', kind: 'stone' }, concrete: { ko: '폴리싱 콘크리트', hex: '#A3A19D', kind: 'concrete' }, deco: { ko: '데코타일', hex: '#B08A62', kind: 'wood' }, carpet: { ko: '카펫', hex: '#6E625A', kind: 'carpet' } } },
   wall: { ko: '벽', o: {
-    paint: { ko: '화이트 도장', hex: '#F1EFEA' }, plaster: { ko: '석회 미장', hex: '#D9CFC0' }, veneer: { ko: '무늬목 패널', hex: '#8A6448' },
-    stonep: { ko: '석재 패널', hex: '#C9BFB0' }, concrete: { ko: '노출 콘크리트', hex: '#9E9C98' }, dark: { ko: '다크 도장', hex: '#2E2B28' } } },
+    paint: { ko: '화이트 도장', hex: '#F1EFEA', kind: 'paint' }, plaster: { ko: '석회 미장', hex: '#D9CFC0', kind: 'plaster' }, veneer: { ko: '무늬목 패널', hex: '#8A6448', kind: 'wood' },
+    stonep: { ko: '석재 패널', hex: '#C9BFB0', kind: 'stone' }, concrete: { ko: '노출 콘크리트', hex: '#9E9C98', kind: 'concrete' }, dark: { ko: '다크 도장', hex: '#2E2B28', kind: 'paint' } } },
   fix: { ko: '집기', o: {
-    walnut: { ko: '월넛', hex: '#5A3E2B' }, oak: { ko: '오크', hex: '#C29A6B' }, mdf: { ko: 'MDF 도장', hex: '#E6E3DD' },
-    steel: { ko: '스테인리스', hex: '#B8BEC2' }, stone: { ko: '석재', hex: '#BDB3A5' }, black: { ko: '블랙 스틸', hex: '#26262A' } } },
+    walnut: { ko: '월넛', hex: '#5A3E2B', kind: 'wood' }, oak: { ko: '오크', hex: '#C29A6B', kind: 'wood' }, mdf: { ko: 'MDF 도장', hex: '#E6E3DD', kind: 'lacquer' },
+    steel: { ko: '스테인리스', hex: '#B8BEC2', kind: 'metal' }, stone: { ko: '석재', hex: '#BDB3A5', kind: 'stone' }, black: { ko: '블랙 스틸', hex: '#26262A', kind: 'metal' } } },
   accent: { ko: '포인트', o: {
-    brass: { ko: '브라스', hex: '#B08D57' }, glass: { ko: '저철분 유리', hex: '#DDEAEA' }, black: { ko: '블랙 스틸', hex: '#1F1F22' },
-    fabric: { ko: '패브릭', hex: '#B8664A' }, signal: { ko: '컬러 포인트', hex: '#FF3E6C' }, red: { ko: '레드 래커', hex: '#A3141D' }, green: { ko: '그린', hex: '#3F6B45' } } },
+    brass: { ko: '브라스', hex: '#B08D57', kind: 'metal' }, glass: { ko: '저철분 유리', hex: '#DDEAEA', kind: 'glass' }, black: { ko: '블랙 스틸', hex: '#1F1F22', kind: 'metal' },
+    fabric: { ko: '패브릭', hex: '#B8664A', kind: 'fabric' }, signal: { ko: '컬러 포인트', hex: '#FF3E6C', kind: 'lacquer' }, red: { ko: '레드 래커', hex: '#A3141D', kind: 'lacquer' }, green: { ko: '그린', hex: '#3F6B45', kind: 'lacquer' } } },
 };
 const MAT_AUTO = { // 가격대 기본 → 원형이 포인트 · 집기를 바꾼다
   tier: { mass: { floor: 'deco', wall: 'paint', fix: 'mdf', accent: 'black' }, middle: { floor: 'tile', wall: 'paint', fix: 'oak', accent: 'black' }, premium: { floor: 'wood', wall: 'plaster', fix: 'walnut', accent: 'glass' }, luxury: { floor: 'stone', wall: 'stonep', fix: 'stone', accent: 'brass' } },
@@ -2293,7 +2293,7 @@ $('#lyEdit').addEventListener('click', () => { const on = $('#edTools').hidden; 
 const V3 = { on: true, mod: null, cam: 'iso', t: 0 };
 function v3Style() {
   const A = curArch(), k = A && /(\d{4})K/.exec(A.light || ''), M = matNow(), K = curKit();
-  return { palette: K ? K.palette : A ? A.palette.map((p) => p[0]) : null, kelvin: K ? K.kelvin : k ? +k[1] : 3000, kit: K ? K.key : null, floorKind: M.floor.kind, lux: A && A.key === 'sanctuary' ? 0.75 : 0.95,
+  return { palette: K ? K.palette : A ? A.palette.map((p) => p[0]) : null, kelvin: K ? K.kelvin : k ? +k[1] : 3000, kit: K ? K.key : null, floorKind: M.floor.kind, wallKind: M.wall.kind, fixKind: M.fix.kind, accentKind: M.accent.kind, lux: A && A.key === 'sanctuary' ? 0.75 : 0.95,
     mat: { floor: M.floor.hex, wall: M.wall.hex, fix: M.fix.hex, accent: M.accent.hex, glassAccent: M.accent.key === 'glass' || M.accent.kind === 'glass' } };
 }
 function v3Stop() { if (V3.mod) V3.mod.stop(); }
@@ -2303,7 +2303,7 @@ async function v3Apply() { // 보기 방식에 맞춰 3D 판 / 평면 캔버스�
   document.querySelectorAll('#lyView button').forEach((b) => b.classList.toggle('on', (b.dataset.v === '3d') === V3.on));
   if (!on || $('#layout').hidden) { v3Stop(); if (!on) edRender(); return; }
   try {
-    if (!V3.mod) V3.mod = await import('./viz3d.js?v=20261207f');
+    if (!V3.mod) V3.mod = await import('./viz3d.js?v=20261208b');
     V3.mod.mount($('#ly3d')); V3.mod.show(curV().plan, v3Style(), V3.cam); V3.mod.start();
   } catch (e) { console.error(e); $('#ly3d').hidden = true; $('#ecv').hidden = false; $('#edHint').hidden = false; V3.on = false; }
 }
