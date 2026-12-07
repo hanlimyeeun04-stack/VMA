@@ -2303,7 +2303,7 @@ async function v3Apply() { // 보기 방식에 맞춰 3D 판 / 평면 캔버스�
   document.querySelectorAll('#lyView button').forEach((b) => b.classList.toggle('on', (b.dataset.v === '3d') === V3.on));
   if (!on || $('#layout').hidden) { v3Stop(); if (!on) edRender(); return; }
   try {
-    if (!V3.mod) V3.mod = await import('./viz3d.js?v=20261207c');
+    if (!V3.mod) V3.mod = await import('./viz3d.js?v=20261207e');
     V3.mod.mount($('#ly3d')); V3.mod.show(curV().plan, v3Style(), V3.cam); V3.mod.start();
   } catch (e) { console.error(e); $('#ly3d').hidden = true; $('#ecv').hidden = false; $('#edHint').hidden = false; V3.on = false; }
 }

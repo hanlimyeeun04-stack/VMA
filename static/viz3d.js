@@ -162,6 +162,111 @@ export function show(P, S, view = 'entry') {
     return false;
   };
 
+  // ---------- 기본 집기 (디테일): 지역 좌표 L = x축, D = z축, 앞 = +z ----------
+  const cloth = [0xe9e4da, 0x2b2b2b, 0x8a7a66, 0x5b6b7a, 0xb9a48a, 0x6e4b3a, 0xd8d2c6, 0x9aa39a].map((h) => Mc(h, { roughness: 0.95 }));
+  const mMetal = M(mix(cDark, 0xa0a0a0, 0.35), { roughness: 0.3, metalness: 0.75 });
+  const mBase = M(mix(cWood, 0x000000, 0.45), { roughness: 0.7 });
+  const mLed = new THREE.MeshBasicMaterial({ color: mix(new THREE.Color(light), 0xffffff, 0.35) });
+  const mMan = M(0xece9e2, { roughness: 0.55 });
+  const gm = (g, geo, m, x, y, z, cast = true) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; g.add(o); return o; };
+  const gb = (g, w, h, d, m, x, y, z, cast = true) => gm(g, new THREE.BoxGeometry(w, h, d), m, x, y, z, cast);
+  const gc = (g, r, h, m, x, y, z, seg = 20, rb = r) => gm(g, new THREE.CylinderGeometry(r, rb, h, seg), m, x, y, z);
+  const frame = (x, z, w, d, toWall) => {
+    const along = w >= d, L = along ? w : d, D = along ? d : w;
+    let th = along ? 0 : Math.PI / 2;
+    if (toWall) { const f = along ? (z < R.P.H / 2 ? 1 : -1) : (x < R.P.W / 2 ? 1 : -1); th = along ? (f > 0 ? 0 : Math.PI) : (f > 0 ? Math.PI / 2 : -Math.PI / 2); }
+    const g = grp(x, 0, z, th), c = Math.cos(th), sn = Math.sin(th);
+    return { g, L, D, th, W: (lx, lz) => [x + lx * c + lz * sn, z - lx * sn + lz * c], rot: Math.abs(sn) > 0.5 ? 1 : 0, dims: (a, b) => (Math.abs(sn) > 0.5 ? [b, a] : [a, b]) };
+  };
+  const isWear = (pt, disp) => pt === 'apparel' || (!pt && ['hang', 'fold', 'mannequin'].includes(disp));
+  const prod = (F, pt, lx, lz, lw, ld, y, n, seed = 0) => { const [wx, wz] = F.W(lx, lz), [ww, wd] = F.dims(lw, ld); goods(pt, wx, wz, ww, wd, y, n, F.rot, seed); };
+  const stacks = (g, lx, y, lz, lw, ld, seed = 0, maxH = 6) => { // 접은 옷 더미
+    const n = Math.max(1, Math.floor(lw / 0.34)), sw = Math.min(0.3, lw / n - 0.04), sd = Math.min(0.24, ld - 0.04);
+    for (let k = 0; k < n; k++) { const u = -lw / 2 + (k + 0.5) * lw / n, layers = 3 + ((k * 5 + seed) % (maxH - 2));
+      for (let q = 0; q < layers; q++) { const o = gb(g, sw, 0.034, sd, cloth[(k * 3 + seed + (q > layers - 2 ? 1 : 0)) % cloth.length], lx + u + ((q % 2) - 0.5) * 0.006, y + 0.017 + q * 0.036, lz, false); o.rotation.y = ((q * 7 + k) % 3 - 1) * 0.015; } }
+  };
+  const garments = (g, lx, y, lz, len, seed = 0) => { // 행거에 걸린 옷 (어깨 폭이 레일과 직각)
+    const n = Math.max(2, Math.floor(len / 0.075));
+    for (let k = 0; k < n; k++) { const u = lx - len / 2 + (k + 0.5) * len / n, h = 0.72 + ((k * 7 + seed) % 4) * 0.08, c = cloth[(Math.floor(k / 3) + seed) % cloth.length];
+      gb(g, 0.022, 0.06, 0.4, c, u, y - 0.08, lz, false); const body = gb(g, 0.03, h, 0.42 - ((k + seed) % 2) * 0.06, c, u, y - 0.1 - h / 2, lz, true); body.rotation.x = ((k % 3) - 1) * 0.02;
+      gb(g, 0.006, 0.05, 0.006, mMetal, u, y + 0.01, lz, false); }
+  };
+  const ledStrip = (g, lw, y, lz) => { const o = gb(g, lw, 0.008, 0.012, mLed, 0, y, lz, false); o.receiveShadow = false; };
+  const mannequin = (x, z, rot = 0, seed = 0) => { // 받침 + 기둥 + 토르소 + 옷
+    const g = grp(x, 0, z, rot); gc(g, 0.2, 0.025, mMetal, 0, 0.0125, 0, 32); gc(g, 0.012, 0.95, mMetal, 0, 0.5, 0, 10);
+    const t = gm(g, new THREE.CapsuleGeometry(0.15, 0.42, 6, 16), mMan, 0, 1.33, 0); t.scale.set(1.05, 1, 0.62);
+    gc(g, 0.045, 0.1, mMan, 0, 1.68, 0, 12); const hd = gm(g, new THREE.SphereGeometry(0.1, 20, 14), mMan, 0, 1.83, 0); hd.scale.set(0.85, 1.1, 0.95);
+    const c = cloth[(seed * 3 + 1) % cloth.length]; const top = gc(g, 0.17, 0.5, c, 0, 1.33, 0, 24, 0.2); top.scale.z = 0.66;
+    const skirt = gc(g, 0.19, 0.42, cloth[(seed * 3 + 4) % cloth.length], 0, 0.9, 0, 24, 0.26); skirt.scale.z = 0.7;
+    for (const sx of [-1, 1]) { const a = gm(g, new THREE.CapsuleGeometry(0.035, 0.42, 4, 8), mMan, sx * 0.2, 1.28, 0); a.rotation.z = sx * 0.12; }
+  };
+  const buildBase = (disp, it, x, z, w, d, pt, S1, n) => {
+    const wear = isWear(pt, disp);
+    if (disp === 'shelf') { // 벽 선반: 몸체 · 측판 · 걸레받이 · 상부 코니스 · 앞턱 있는 선반 · 선반 아래 LED
+      const F = frame(x, z, w, d, true), { g, L, D } = F, H2 = 2.2, bz = -D / 2;
+      gb(g, L, H2, 0.03, mWood, 0, H2 / 2, bz + 0.015); gb(g, L, 0.1, D - 0.04, mBase, 0, 0.05, 0.0);
+      gb(g, L + 0.04, 0.06, D + 0.04, mWood, 0, H2 + 0.03, 0); ledStrip(g, L - 0.1, H2 - 0.005, D / 2 - 0.02);
+      const bays = Math.max(1, Math.round(L / 0.9)); for (let k = 0; k <= bays; k++) gb(g, 0.03, H2, D, mWood, -L / 2 + k * L / bays, H2 / 2, 0);
+      if (wear) { // 의류 벽: 아래 행거 · 위 접은 옷 선반
+        for (let k = 0; k < bays; k++) { const u = -L / 2 + (k + 0.5) * L / bays, bw = L / bays - 0.06; gc(g, 0.012, bw, mMetal, u, 1.55, 0.0).rotation.z = Math.PI / 2; garments(g, u, 1.55, 0.0, bw - 0.05, k); }
+        for (const y of [1.75, 2.0]) { gb(g, L - 0.04, 0.025, D, mWood, 0, y, 0); stacks(g, 0, y + 0.0125, 0.02, L - 0.2, D - 0.06, Math.round(y * 10), 3); }
+      } else {
+        for (let k = 0; k < 5; k++) { const y = 0.35 + k * 0.38; gb(g, L - 0.04, 0.025, D - 0.02, mWood, 0, y, 0.0, false); gb(g, L - 0.04, 0.03, 0.012, mAcc, 0, y + 0.012, D / 2 - 0.01, false); if (k) ledStrip(g, L - 0.12, y - 0.018, D / 2 - 0.05);
+          prod(F, pt, 0, 0.02, L - 0.2, Math.min(0.2, D - 0.08), y + 0.0125, Math.max(Math.ceil(n / 4), Math.floor((L - 0.2) / 0.075) * 2), k); }
+      }
+      return true; }
+    if (disp === 'hang') { // 행거: 양쪽 기둥 + 발 + 레일 + 옷
+      const F = frame(x, z, w, d, false), { g, L, D } = F, H = 1.55;
+      for (const sx of [-1, 1]) { gb(g, 0.035, H, 0.035, mMetal, sx * (L / 2 - 0.03), H / 2, 0); gb(g, 0.05, 0.02, Math.min(0.5, D), mMetal, sx * (L / 2 - 0.03), 0.01, 0); }
+      gc(g, 0.013, L - 0.04, mMetal, 0, H, 0, 12).rotation.z = Math.PI / 2; garments(g, 0, H, 0, L - 0.12, Math.round(x * 3));
+      return true; }
+    if (disp === 'mannequin') { const along = w >= d, L = along ? w : d, k = Math.max(1, Math.min(3, Math.floor(L / 0.6)));
+      gb(grp(x, 0, z), w, 0.12, d, mBase, 0, 0.06, 0); for (let q = 0; q < k; q++) { const u = -L / 2 + (q + 0.5) * L / k; mannequin(along ? x + u : x, along ? z : z + u, (q - 1) * 0.3, q + Math.round(x)); }
+      return true; }
+    if (disp === 'counter') { // 계산대: 슬랫 앞판 · 상판 오버행 · 포스 · 카드 단말 · 쇼핑백
+      const F = frame(x, z, w, d, false), { g, L, D } = F;
+      gb(g, L - 0.1, 0.1, D - 0.1, mBase, 0, 0.05, 0); gb(g, L, 0.92, D - 0.06, mDark, 0, 0.56, -0.03);
+      const sl = Math.floor(L / 0.06); for (let k = 0; k < sl; k++) gb(g, 0.035, 0.86, 0.02, mWood, -L / 2 + (k + 0.5) * L / sl, 0.55, D / 2 - 0.04, false);
+      gb(g, L + 0.06, 0.04, D + 0.04, mStone, 0, 1.04, 0); ledStrip(g, L - 0.1, 0.99, D / 2 - 0.01);
+      const scr = gb(g, 0.32, 0.22, 0.02, M(0x0d0d10, { roughness: 0.2 }), -L / 4, 1.22, -D / 4); scr.rotation.x = -0.25; gb(g, 0.05, 0.12, 0.05, mMetal, -L / 4, 1.1, -D / 4 - 0.03);
+      gb(g, 0.08, 0.02, 0.14, M(0x1a1a1a), L / 6, 1.07, 0); for (let k = 0; k < 3; k++) gb(g, 0.3, 0.36, 0.1, k % 2 ? mWhite : mAcc, L / 2 - 0.25 - k * 0.04, 1.24, -D / 2 + 0.12 + k * 0.03, false);
+      return true; }
+    if (disp === 'fitting') { // 피팅룸: 프레임 · 칸막이 · 커튼 주름 · 거울 · 스툴
+      const F = frame(x, z, w, d, false), { g, L, D } = F, H = 2.2, rooms = Math.max(1, Math.round(L / 1.1));
+      gb(g, L, H, 0.05, mWall, 0, H / 2, -D / 2 + 0.025); gb(g, L + 0.04, 0.08, D, mWood, 0, H + 0.04, 0);
+      for (let k = 0; k <= rooms; k++) gb(g, 0.05, H, D, mWood, -L / 2 + k * L / rooms, H / 2, 0);
+      for (let k = 0; k < rooms; k++) { const u = -L / 2 + (k + 0.5) * L / rooms, rw = L / rooms - 0.06;
+        gb(g, rw * 0.5, 1.5, 0.015, M(0xd4dde2, { roughness: 0.1, metalness: 0.3 }), u, 1.05, -D / 2 + 0.06, false); gc(g, 0.15, 0.45, mWood, u, 0.225, -D / 2 + 0.45, 20);
+        const fold = Math.floor(rw / 0.07); for (let q = 0; q < fold; q++) gb(g, rw / fold + 0.01, 1.95, 0.03, cloth[(k + 4) % cloth.length], u - rw / 2 + (q + 0.5) * rw / fold, 1.02, D / 2 - 0.05 + (q % 2) * 0.03, true);
+        gc(g, 0.01, rw, mMetal, u, 2.03, D / 2 - 0.035, 8).rotation.z = Math.PI / 2; }
+      return true; }
+    if (disp === 'case' || S1) { // 쇼케이스: 걸레받이 · 몸체 · 금속 프레임 유리 · 유리 선반 · 상품 두 단
+      const F = frame(x, z, w, d, false), { g, L, D } = F, baseH = S1 ? 1.0 : 0.85, gh = S1 ? 0.45 : 0.42;
+      gb(g, L - 0.08, 0.08, D - 0.08, mBase, 0, 0.04, 0); gb(g, L, baseH - 0.08, D, S1 ? mStone : mWood, 0, 0.08 + (baseH - 0.08) / 2, 0);
+      gb(g, L + 0.01, 0.02, D + 0.01, mAcc, 0, baseH - 0.01, 0); gb(g, L - 0.03, gh, D - 0.03, mGlass, 0, baseH + gh / 2, 0, false);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) gb(g, 0.015, gh, 0.015, mMetal, sx * (L / 2 - 0.02), baseH + gh / 2, sz * (D / 2 - 0.02), false);
+      for (const sz of [-1, 1]) gb(g, L - 0.02, 0.015, 0.015, mMetal, 0, baseH + gh, sz * (D / 2 - 0.02), false);
+      for (const sx of [-1, 1]) gb(g, 0.015, 0.015, D - 0.02, mMetal, sx * (L / 2 - 0.02), baseH + gh, 0, false);
+      if (S1) { gb(g, 0.24, 0.12, 0.24, mWhite, 0, baseH + 0.06, 0); prod(F, pt, 0, 0, 0.16, 0.12, baseH + 0.12, 2); }
+      else { gb(g, L - 0.1, 0.01, D * 0.45, mGlass, 0, baseH + 0.2, -D * 0.2, false); prod(F, pt, 0, D * 0.15, L - 0.2, Math.min(0.25, D * 0.4), baseH, Math.max(n / 2, Math.floor((L - 0.2) / 0.11) * 2)); prod(F, pt, 0, -D * 0.2, L - 0.2, Math.min(0.2, D * 0.35), baseH + 0.205, Math.max(n / 3, Math.floor((L - 0.2) / 0.14)), 2); }
+      return true; }
+    if (disp === 'fold' || disp === 'table' || disp === 'floor' || disp === 'round') { // 평대 · 원형 매대 · 낮은 단
+      const h = disp === 'floor' ? 0.32 : 0.8, round = it.shape === 'round' || disp === 'round';
+      if (round) { const r = Math.min(w, d) / 2, g = grp(x, 0, z); gc(g, r, 0.045, mWood, 0, h - 0.0225, 0, 64); gc(g, r - 0.01, 0.012, mAcc, 0, h - 0.05, 0, 64); gc(g, r * 0.42, h - 0.1, mBase, 0, (h - 0.1) / 2 + 0.05, 0, 40); gc(g, r * 0.55, 0.05, mBase, 0, 0.025, 0, 40);
+        if (wear) stacks(g, 0, h, 0, r * 1.1, r * 0.7, Math.round(x * 7)); else { gc(g, r * 0.3, 0.16, mWhite, 0, h + 0.08, 0, 32); goods(pt, x, z, r * 0.4, r * 0.4, h + 0.16, 4); goods(pt, x, z + r * 0.55, r, 0.12, h, 6, 0, 1); goods(pt, x, z - r * 0.55, r, 0.12, h, 6, 0, 2); }
+        return true; }
+      const F = frame(x, z, w, d, false), { g, L, D } = F;
+      if (disp === 'floor') { gb(g, L - 0.08, 0.05, D - 0.08, mBase, 0, 0.025, 0); gb(g, L, h - 0.05, D, mWood, 0, 0.05 + (h - 0.05) / 2, 0); gb(g, L + 0.01, 0.012, D + 0.01, mAcc, 0, h - 0.006, 0); }
+      else { gb(g, L, 0.045, D, mWood, 0, h - 0.0225, 0); gb(g, L + 0.004, 0.012, D + 0.004, mAcc, 0, h - 0.05, 0);
+        if (L > 1.4) { gb(g, L - 0.3, h - 0.1, D - 0.22, mBase, 0, (h - 0.1) / 2 + 0.05, 0); gb(g, L - 0.2, 0.05, D - 0.14, mBase, 0, 0.025, 0); }
+        else for (const sx of [-1, 1]) gb(g, 0.06, h - 0.045, D - 0.12, mBase, sx * (L / 2 - 0.12), (h - 0.045) / 2, 0); }
+      if (wear || disp === 'fold') stacks(g, 0, h, 0, L - 0.16, Math.min(0.5, D - 0.1), Math.round(x * 7));
+      else { const rk = Math.max(1, Math.floor(L / 0.7)); for (let k = 0; k < rk; k++) { const u = -L / 2 + (k + 0.5) * L / rk, rh = 0.06 + (k % 2) * 0.08; gb(g, 0.32, rh, Math.min(0.3, D * 0.45), k % 2 ? mWhite : mStone, u, h + rh / 2, -D * 0.12); prod(F, pt, u, -D * 0.12, 0.26, Math.min(0.22, D * 0.35), h + rh, 6, k); }
+        prod(F, pt, 0, D * 0.25, L - 0.2, Math.min(0.2, D * 0.3), h, Math.max(n / 2, Math.floor((L - 0.2) / 0.09) * 2), 3); }
+      return true; }
+    return false;
+  };
+
   // 바닥 · 천장선 · 벽 (문 자리는 비움)
   const ft = floorTex(Mt.floor ? new THREE.Color(Mt.floor) : S.floorKind === 'wood' ? mix(cWood, 0xffffff, 0.25) : mix(cWall, 0x808080, 0.15), S.floorKind || 'tile'); ft.repeat.set(P.W / 3, P.H / 3);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(P.W, P.H), M(0xffffff, { map: ft, roughness: S.floorKind === 'carpet' ? 0.95 : S.floorKind === 'stone' || S.floorKind === 'concrete' ? 0.4 : 0.55 }));
@@ -198,20 +303,7 @@ export function show(P, S, view = 'entry') {
     if (buildKit(disp, it, x, z, w, d, it.pt, spots)) continue;
     if (disp === 'partition' && it.pts) { for (let k = 1; k < it.pts.length; k++) { const [a, b] = [it.pts[k - 1], it.pts[k]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); const o = box(L, 2.4, 0.1, mWall, (a[0] + b[0]) / 2, 1.2, (a[1] + b[1]) / 2); o.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]); } continue; }
     if (disp === 'block') { box(w, CEIL, d, mStone, x, CEIL / 2, z); continue; }
-    if (disp === 'shelf') { // 벽장: 프레임 + 선반 4단 + 병
-      const H2 = 2.1, along = w >= d, L = along ? w : d, D = along ? d : w;
-      box(w, H2, d, M(mix(cWood, 0x000000, 0.15)), x, H2 / 2, z).material.transparent = false;
-      const front = along ? (z < P.H / 2 ? 1 : -1) : (x < P.W / 2 ? 1 : -1);
-      for (let k = 0; k < 4; k++) {
-        const y = 0.45 + k * 0.42;
-        const sx = along ? L - 0.08 : D + 0.04, sz = along ? D + 0.04 : L - 0.08;
-        box(sx, 0.025, sz, mWood, x + (along ? 0 : front * 0.02), y, z + (along ? front * 0.02 : 0), false);
-        goods(it.pt, x + (along ? 0 : front * D * 0.15), z + (along ? front * D * 0.15 : 0), along ? L - 0.2 : 0.18, along ? 0.18 : L - 0.2, y + 0.0125, Math.ceil(n / 4), along ? 0 : 1, k);
-      }
-      continue;
-    }
-    if (disp === 'counter') { box(w, 1.0, d, mDark, x, 0.5, z); box(w + 0.04, 0.04, d + 0.04, mStone, x, 1.02, z); continue; }
-    if (disp === 'fitting') { box(w, 2.2, d, mWood, x, 1.1, z); continue; }
+    if (buildBase(disp, it, x, z, w, d, it.pt, S1, n)) continue;
     if (disp === 'station') { // 체험 스테이션: 원형 세면대 (석재 몸체 + 흰 볼 + 수전)
       cyl(Math.min(w, d) / 2, 0.85, mStone, x, 0.425, z, 48);
       cyl(Math.min(w, d) / 2 - 0.18, 0.06, mWhite, x, 0.86, z, 48);
@@ -221,23 +313,12 @@ export function show(P, S, view = 'entry') {
     }
     if (disp === 'consult' || disp === 'community') { // 상담 · 커뮤니티: 테이블 + 의자
       const round = it.shape === 'round';
-      if (round) cyl(Math.min(w, d) / 2 - 0.15, 0.04, mWood, x, 0.74, z); else box(w - 0.3, 0.04, d - 0.2, mWood, x, 0.74, z);
-      cyl(0.05, 0.72, mDark, x, 0.36, z, 12);
-      for (const [dx, dz] of round ? [[-0.55, 0], [0.55, 0]] : [[-w / 2 + 0.1, 0], [w / 2 - 0.1, 0]]) { cyl(0.18, 0.45, mDark, x + dx, 0.225, z + dz, 20); }
+      if (round) { cyl(Math.min(w, d) / 2 - 0.15, 0.04, mWood, x, 0.74, z, 48); cyl(0.04, 0.7, mMetal, x, 0.36, z, 12); cyl(0.25, 0.02, mMetal, x, 0.01, z, 24); }
+      else { box(w - 0.3, 0.04, d - 0.2, mWood, x, 0.74, z); for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(0.022, 0.72, mMetal, x + sx * (w / 2 - 0.25), 0.36, z + sz * (d / 2 - 0.18), 10); }
+      for (const [dx, dz] of round ? [[-0.55, 0], [0.55, 0]] : [[-w / 2 + 0.1, 0], [w / 2 - 0.1, 0]]) { const g = grp(x + dx, 0, z + dz, dx < 0 ? Math.PI / 2 : -Math.PI / 2); gb(g, 0.42, 0.04, 0.42, mWood, 0, 0.46, 0); gb(g, 0.42, 0.36, 0.03, mWood, 0, 0.66, -0.2); for (const sx of [-1, 1]) for (const sz of [-1, 1]) gb(g, 0.025, 0.44, 0.025, mMetal, sx * 0.18, 0.22, sz * 0.18, false); }
       continue;
     }
-    if (disp === 'case' || S1) { // 쇼케이스: 좌대 + 유리 덮개, S는 단독 좌대 + 스포트
-      const baseH = S1 ? 1.0 : 0.85;
-      box(w, baseH, d, S1 ? mStone : mWood, x, baseH / 2, z);
-      box(w - 0.04, 0.38, d - 0.04, mGlass, x, baseH + 0.19, z, false);
-      goods(it.pt, x, z, Math.min(0.5, w - 0.2), Math.min(0.3, d - 0.2), baseH, S1 ? 2 : 6);
-      if (S1) spots.push([x, z, 1.0]);
-      continue;
-    }
-    // 평대 · 원형 매대 · 기타
-    const h = disp === 'floor' ? 0.3 : 0.8;
-    if (it.shape === 'round') cyl(Math.min(w, d) / 2, h, mWood, x, h / 2, z, 48); else box(w, h, d, mWood, x, h / 2, z);
-    goods(it.pt, x, z, Math.max(0.2, w - 0.3), Math.max(0.15, d - 0.3), h, n);
+    const h = 0.8; box(w, h, d, mWood, x, h / 2, z); goods(it.pt, x, z, Math.max(0.2, w - 0.3), Math.max(0.15, d - 0.3), h, n);
   }
 
   // 조명: 은은한 하늘빛 + 천장 매입등 격자 + 정점(S · 체험) 스포트
