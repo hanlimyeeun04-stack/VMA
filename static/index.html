@@ -408,6 +408,12 @@ table.tplace td { padding-right: 14px; }
 .mopts button i { width: 18px; height: 18px; border-radius: 50%; display: block; border: 1px solid rgba(255,255,255,.18); }
 .mopts button.on { border-color: var(--ink); color: var(--ink); }
 .mopts button.auto::after { content: '추천'; font-size: 10px; opacity: .6; }
+.mhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mhead button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; }
+.mhead button:disabled { opacity: .5; cursor: wait; }
+.mmsg { margin: -4px 0 0; font-size: 12px; color: var(--mute); min-height: 1em; }
+.mmsg:empty { display: none; }
+.mwhy { grid-column: 2; margin: -4px 0 0; font-size: 12px; color: var(--mute); line-height: 1.45; }
 .vstier { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 .vstrat .vshead { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
 .vstrat h3 { margin: 0 0 4px; font-size: 15px; }
