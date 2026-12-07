@@ -173,7 +173,7 @@ async def material(request: Request):
     except ValueError as e:
         return _err(400, str(e))
     return await _threaded(_run, "material", request, q, lambda: vma_brand.material_agent(q), RATE_PER_HOUR,
-                           fail_msg="소재 고르기에 실패했어요")
+                           fail_msg="소재 만들기에 실패했어요")
 
 
 @app.post("/vma/images")

@@ -413,7 +413,15 @@ table.tplace td { padding-right: 14px; }
 .mhead button:disabled { opacity: .5; cursor: wait; }
 .mmsg { margin: -4px 0 0; font-size: 12px; color: var(--mute); min-height: 1em; }
 .mmsg:empty { display: none; }
-.mwhy { grid-column: 2; margin: -4px 0 0; font-size: 12px; color: var(--mute); line-height: 1.45; }
+.mgen { display: flex; gap: 12px; align-items: flex-start; text-align: left; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--s2); color: var(--mute); cursor: pointer; }
+.mgen.on { border-color: var(--ink); color: var(--ink); }
+.mgen > i { width: 34px; height: 34px; border-radius: 8px; flex: none; border: 1px solid rgba(255,255,255,.18); }
+.mgen > span { display: grid; gap: 2px; min-width: 0; }
+.mgen b { font-size: 14px; font-weight: 600; }
+.mgen small { font-size: 12px; opacity: .8; }
+.mgen em { font-style: normal; font-size: 12px; color: var(--mute); line-height: 1.45; }
+.malt { grid-column: 2; font-size: 12px; color: var(--mute); }
+.malt summary { cursor: pointer; margin-bottom: 6px; }
 .vstier { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 .vstrat .vshead { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
 .vstrat h3 { margin: 0 0 4px; font-size: 15px; }

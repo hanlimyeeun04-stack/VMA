@@ -254,20 +254,25 @@ def concept_agent(q):
     return {k: {"v": max(0, min(100, int((data.get(k) or {}).get("v", 50)))), "why": str((data.get(k) or {}).get("why", ""))[:120]} for k in AXES}
 
 
-# ---------------------------------------------------------------- 소재 (후보 중 고르기)
-MAT_CHOICES = {  # static/app.js 의 MATS 와 같은 키
-    "floor": {"wood": "원목 마루", "terrazzo": "테라조", "tile": "포세린 타일", "stone": "트래버틴 석재", "concrete": "폴리싱 콘크리트", "deco": "데코타일", "carpet": "카펫"},
-    "wall": {"paint": "화이트 도장", "plaster": "석회 미장", "veneer": "무늬목 패널", "stonep": "석재 패널", "concrete": "노출 콘크리트", "dark": "다크 도장"},
-    "fix": {"walnut": "월넛", "oak": "오크", "mdf": "MDF 도장", "steel": "스테인리스", "stone": "석재", "black": "블랙 스틸"},
-    "accent": {"brass": "브라스", "glass": "저철분 유리", "black": "블랙 스틸", "fabric": "패브릭", "signal": "컬러 포인트", "red": "레드 래커", "green": "그린"},
+# ---------------------------------------------------------------- 소재 (AI가 직접 만든다)
+MAT_TEX = {  # 3D 뷰가 그릴 수 있는 질감 (floor: viz3d floorTex, accent: 유리면 투명)
+    "floor": ["wood", "terrazzo", "tile", "stone", "concrete", "carpet"],
+    "wall": ["paint", "plaster", "wood", "stone", "concrete", "metal", "tile"],
+    "fix": ["wood", "lacquer", "metal", "stone", "glass"],
+    "accent": ["metal", "glass", "fabric", "lacquer", "wood", "stone", "light"],
 }
-MAT_KO = {"floor": "바닥", "wall": "벽", "fix": "집기", "accent": "포인트"}
-MATERIAL_SCHEMA = {"type": "object", "properties": {k: {"type": "object", "properties": {"v": {"type": "string", "enum": list(o)}, "why": {"type": "string"}}, "required": ["v", "why"]} for k, o in MAT_CHOICES.items()}, "required": list(MAT_CHOICES)}
-MATERIAL_PROMPT = """당신은 리테일 공간 디자이너입니다. 아래 브랜드 매장의 바닥·벽·집기·포인트 소재를 각각 후보 중 하나씩 고르세요.
-후보 (키: 이름):
-{choices}
-- 브랜드의 무드·가격대·가치 축에 맞게, 네 소재가 서로 어울리는 한 세트가 되게 고르세요.
-- v에는 후보의 키(영문)만 쓰세요. why는 고른 이유 한 줄 (브랜드 근거로).
+_FACE = lambda tex: {"type": "object", "properties": {"name": {"type": "string"}, "hex": {"type": "string"}, "kind": {"type": "string", "enum": tex},
+                                                      "spec": {"type": "string"}, "why": {"type": "string"}}, "required": ["name", "hex", "kind", "spec", "why"]}
+MATERIAL_SCHEMA = {"type": "object", "properties": {k: _FACE(t) for k, t in MAT_TEX.items()}, "required": list(MAT_TEX)}
+HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
+MATERIAL_PROMPT = """당신은 리테일 공간 디자이너입니다. 아래 브랜드 매장의 바닥·벽·집기·포인트 소재를 콘셉트에 맞게 직접 정하세요 (정해진 목록 없이, 실제로 시공 가능한 구체적인 자재로).
+- 면의 뜻: floor = 매장 바닥 마감, wall = 벽 마감, fix = 진열 집기(선반·테이블·쇼케이스·계산대) 몸체 소재, accent = 집기·벽에 들어가는 포인트 디테일(엣지·손잡이·사인·조명 프레임 등).
+- name: 자재 이름 (예: '훈증 오크 헤링본 마루', '라임 워시 미장', '헤어라인 브라스'). 한국어, 20자 이내.
+- hex: 그 자재의 대표 색 (#RRGGBB).
+- kind: 질감 분류 (목록 중 하나).
+- spec: 마감·규격 한 줄 (예: '폭 120mm, 오일 마감', '무광 수성 도장 2회').
+- why: 이 브랜드에 맞는 이유 한 줄.
+- 네 소재가 한 세트로 어울리게, 브랜드 무드·가격대·가치 축(친환경 점수가 높으면 재생·저탄소 자재)을 반영하세요.
 
 브랜드: {brand}
 콘셉트: {concept}
@@ -280,23 +285,25 @@ MATERIAL_PROMPT = """당신은 리테일 공간 디자이너입니다. 아래 �
 
 
 def material_agent(q):
-    """브랜드·콘셉트 → 바닥·벽·집기·포인트 소재 (MAT_CHOICES 안에서)."""
-    choices = "\n".join(f"{MAT_KO[k]}({k}): " + ", ".join(f"{mk}: {n}" for mk, n in o.items()) for k, o in MAT_CHOICES.items())
+    """브랜드·콘셉트 → 바닥·벽·집기·포인트 소재를 AI가 직접 만든다 (이름 · 색 · 질감 · 스펙 · 이유)."""
     cats = ", ".join(str(c.get("name", ""))[:20] for c in (q.get("categories") or [])[:10])
     ax = q.get("axes") if isinstance(q.get("axes"), dict) else {}
     axes = ", ".join(f"{k} {int(ax[k])}" for k in AXES if isinstance(ax.get(k), (int, float))) or "(없음)"
     tier = str(q.get("tier") or "")
-    msg = MATERIAL_PROMPT.format(choices=choices, brand=str(q.get("brand") or "(없음)")[:80], concept=str(q.get("concept") or "(없음)")[:200],
+    msg = MATERIAL_PROMPT.format(brand=str(q.get("brand") or "(없음)")[:80], concept=str(q.get("concept") or "(없음)")[:200],
                                  summary=str(q.get("summary") or "")[:400], mood=", ".join(map(str, (q.get("mood") or [])[:6])),
                                  tier=tier if tier in TIERS else "(모름)", axes=axes, cats=cats or "(없음)")
     data = llm.ask_json(msg, MATERIAL_SCHEMA, effort="low")
     out = {}
-    for k, o in MAT_CHOICES.items():
+    for k, tex in MAT_TEX.items():
         d = data.get(k) or {}
-        if d.get("v") in o:
-            out[k] = {"v": d["v"], "why": str(d.get("why", ""))[:120]}
+        name, hx = str(d.get("name", "")).strip()[:30], str(d.get("hex", "")).strip()
+        if not name or not HEX_RE.match(hx):
+            continue
+        out[k] = {"ko": name, "hex": hx.upper(), "kind": d.get("kind") if d.get("kind") in tex else tex[0],
+                  "spec": str(d.get("spec", ""))[:80], "why": str(d.get("why", ""))[:120]}
     if not out:
-        raise llm.LLMError("소재를 고르지 못했어요")
+        raise llm.LLMError("소재를 만들지 못했어요")
     return out
 
 

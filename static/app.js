@@ -2097,32 +2097,40 @@ const MAT_AUTO = { // 가격대 기본 → 원형이 포인트 · 집기를 바�
   kit: { eye: { floor: 'concrete', wall: 'concrete', fix: 'black', accent: 'glass' }, case: { floor: 'tile', wall: 'paint', fix: 'mdf', accent: 'signal' }, health: { floor: 'wood', wall: 'plaster', fix: 'walnut', accent: 'red' }, beauty: { floor: 'wood', wall: 'paint', fix: 'oak', accent: 'green' } }, // 상품 종류 키트가 원형보다 앞선다
   arch: { gallery: { wall: 'paint', accent: 'glass' }, sanctuary: { accent: 'brass' }, archive: { fix: 'oak', accent: 'brass' }, lounge: { accent: 'fabric' }, lab: { fix: 'steel', accent: 'signal', floor: 'concrete' }, playground: { accent: 'signal' }, market: { fix: 'oak' } },
 };
-const matAuto = (k) => { const ai = ST.brand && ST.brand.matAI && ST.brand.matAI[k]; if (ai && MATS[k].o[ai.v]) return ai.v; const A = curArch(), K = curKit(); if (K && MAT_AUTO.kit[K.key] && MAT_AUTO.kit[K.key][k]) return MAT_AUTO.kit[K.key][k]; return (A && MAT_AUTO.arch[A.key] && MAT_AUTO.arch[A.key][k]) || MAT_AUTO.tier[curTier()][k]; };
+const matAuto = (k) => { const A = curArch(), K = curKit(); if (K && MAT_AUTO.kit[K.key] && MAT_AUTO.kit[K.key][k]) return MAT_AUTO.kit[K.key][k]; return (A && MAT_AUTO.arch[A.key] && MAT_AUTO.arch[A.key][k]) || MAT_AUTO.tier[curTier()][k]; };
 const matKey = (k) => { const m = ST.brand && ST.brand.mat && ST.brand.mat[k]; return m && MATS[k].o[m] ? m : matAuto(k); };
-const matNow = () => Object.fromEntries(Object.keys(MATS).map((k) => [k, { key: matKey(k), ...MATS[k].o[matKey(k)] }]));
+const matGen = (k) => { const g = ST.brand && ST.brand.matAI && ST.brand.matAI[k]; return g && g.hex && g.ko ? g : null; }; // AI가 만든 소재
+const matManual = (k) => { const m = ST.brand && ST.brand.mat && ST.brand.mat[k]; return m && MATS[k].o[m] ? m : null; };
+const matNow = () => Object.fromEntries(Object.keys(MATS).map((k) => { const g = !matManual(k) && matGen(k); return [k, g ? { key: 'ai', ...g } : { key: matKey(k), ...MATS[k].o[matKey(k)] }]; }));
 function renderMat() {
   const box = $('#matPick'); if (!box || !ST.brand) return;
-  const d = ST.brand, ai = d.matAI || {};
-  if (!d.matBusy && d.matSig !== ccSig()) matAsk(); // 브랜드 · 콘셉트가 바뀌면 AI가 한 번 다시 고른다
-  box.innerHTML = `<div class="mhead"><p class="eyebrow">소재</p><button type="button" class="ghost" id="matAi"${d.matBusy ? ' disabled' : ''}>AI로 다시 고르기</button></div><p class="mmsg" id="matMsg">${esc(d.matMsg || '')}</p>`
-    + Object.entries(MATS).map(([k, M]) => `<div class="mrow"><span>${M.ko}</span><div class="mopts" data-m="${k}">${Object.entries(M.o).map(([mk, m]) => `<button type="button" data-v="${mk}" class="${matKey(k) === mk ? 'on' : ''}${matAuto(k) === mk ? ' auto' : ''}"><i style="background:${m.hex}"></i>${m.ko}</button>`).join('')}</div>${ai[k] && ai[k].why ? `<p class="mwhy">AI · ${esc(ai[k].why)}</p>` : ''}</div>`).join('');
+  const d = ST.brand;
+  if (!d.matBusy && d.matSig !== ccSig()) matAsk(); // 브랜드 · 콘셉트가 바뀌면 AI가 한 번 다시 만든다
+  const opts = (k, M, mark) => `<div class="mopts" data-m="${k}">${Object.entries(M.o).map(([mk, m]) => `<button type="button" data-v="${mk}" class="${matManual(k) === mk || (mark && matKey(k) === mk) ? 'on' : ''}${mark && matAuto(k) === mk ? ' auto' : ''}"><i style="background:${m.hex}"></i>${m.ko}</button>`).join('')}</div>`;
+  box.innerHTML = `<div class="mhead"><p class="eyebrow">소재</p><button type="button" id="matAi"${d.matBusy ? ' disabled' : ''}>${d.matAI ? 'AI로 다시 만들기' : 'AI로 만들기'}</button></div><p class="mmsg" id="matMsg">${esc(d.matMsg || '')}</p>`
+    + Object.entries(MATS).map(([k, M]) => { const g = matGen(k);
+      if (!g) return `<div class="mrow"><span>${M.ko}</span>${opts(k, M, true)}</div>`;
+      return `<div class="mrow"><span>${M.ko}</span><button type="button" class="mgen${matManual(k) ? '' : ' on'}" data-ai="${k}"><i style="background:${esc(g.hex)}"></i><span><b>${esc(g.ko)}</b>${g.spec ? `<small>${esc(g.spec)}</small>` : ''}${g.why ? `<em>${esc(g.why)}</em>` : ''}</span></button>
+        <details class="malt"${matManual(k) ? ' open' : ''}><summary>후보에서 직접 고르기</summary>${opts(k, M, false)}</details></div>`; }).join('');
 }
 async function matAsk() { // AI가 후보 안에서 바닥 · 벽 · 집기 · 포인트를 고른다 (직접 고른 면은 그대로 둔다)
   const d = ST.brand; if (!d || d.matBusy) return;
-  d.matBusy = true; d.matSig = ccSig(); d.matMsg = 'AI가 브랜드 무드 · 가격대 · 가치 축을 보고 소재를 고르는 중이에요'; renderMat();
+  d.matBusy = true; d.matSig = ccSig(); d.matMsg = 'AI가 브랜드 무드 · 가격대 · 가치 축을 보고 소재를 만드는 중이에요'; renderMat();
   try {
     const C = ST.concept;
     const r = await fetch('/vma/material', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ brand: d.brand, concept: d.concept, summary: d.summary, mood: d.mood, tier: curTier(), axes: C ? C.axes : {}, categories: (d.categories || []).filter((c) => c.on).map((c) => ({ name: c.name })) }) });
-    if (r.status === 404 || r.status === 501) throw new Error('AI 소재 고르기는 VMA 서버에서만 동작해요. 아래에서 직접 골라도 돼요.');
-    const res = await r.json(); if (!r.ok || res.error) throw new Error(res.error || '소재를 고르지 못했어요');
-    if (ST.brand === d) { d.matAI = res; d.matMsg = 'AI가 고른 소재에 ‘추천’ 표시를 했어요. 다른 후보를 누르면 바꿀 수 있어요.'; }
+    if (r.status === 404 || r.status === 501) throw new Error('AI 소재 만들기는 VMA 서버에서만 동작해요. 아래에서 직접 골라도 돼요.');
+    const res = await r.json(); if (!r.ok || res.error) throw new Error(res.error || '소재를 만들지 못했어요');
+    if (ST.brand === d) { d.matAI = res; d.matMsg = '콘셉트에 맞춰 AI가 만든 소재예요. 3D 뷰와 내보내기에 그대로 쓰여요.'; d.mat = {}; }
   } catch (err) { d.matMsg = (err.message || String(err)) + ' — 가격대 · 원형 기준 추천을 대신 보여 줘요.'; }
   d.matBusy = false; if (ST.brand === d) renderMat();
 }
 $('#matPick').addEventListener('click', (e) => {
   if (e.target.closest('#matAi')) { if (ST.brand) { ST.brand.matSig = null; matAsk(); } return; }
+  const a = e.target.closest('[data-ai]'); if (a && ST.brand) { ST.brand.mat = { ...(ST.brand.mat || {}), [a.dataset.ai]: null }; renderMat(); return; }
   const b = e.target.closest('[data-v]'), row = e.target.closest('[data-m]'); if (!b || !row || !ST.brand) return;
-  const k = row.dataset.m; ST.brand.mat = { ...(ST.brand.mat || {}) }; ST.brand.mat[k] = b.dataset.v === matAuto(k) ? null : b.dataset.v; renderMat();
+  const k = row.dataset.m; ST.brand.mat = { ...(ST.brand.mat || {}) };
+  ST.brand.mat[k] = matGen(k) ? (matManual(k) === b.dataset.v ? null : b.dataset.v) : (b.dataset.v === matAuto(k) ? null : b.dataset.v); renderMat();
 });
 const conceptColor = () => { const A = curArch(); return A ? A.palette.slice(0, 2).map(([, n]) => n).join(' + ') : null; };
 $('#brConcept').addEventListener('change', (e) => { if (!ST.brand) return; ST.brand.concept = e.target.value.trim(); onConceptShown(); renderMat(); });
@@ -2286,7 +2294,7 @@ const V3 = { on: true, mod: null, cam: 'iso', t: 0 };
 function v3Style() {
   const A = curArch(), k = A && /(\d{4})K/.exec(A.light || ''), M = matNow(), K = curKit();
   return { palette: K ? K.palette : A ? A.palette.map((p) => p[0]) : null, kelvin: K ? K.kelvin : k ? +k[1] : 3000, kit: K ? K.key : null, floorKind: M.floor.kind, lux: A && A.key === 'sanctuary' ? 0.75 : 0.95,
-    mat: { floor: M.floor.hex, wall: M.wall.hex, fix: M.fix.hex, accent: M.accent.hex, glassAccent: M.accent.key === 'glass' } };
+    mat: { floor: M.floor.hex, wall: M.wall.hex, fix: M.fix.hex, accent: M.accent.hex, glassAccent: M.accent.key === 'glass' || M.accent.kind === 'glass' } };
 }
 function v3Stop() { if (V3.mod) V3.mod.stop(); }
 async function v3Apply() { // 보기 방식에 맞춰 3D 판 / 평면 캔버스를 보이고, 3D면 지금 배치안을 다시 짓는다
